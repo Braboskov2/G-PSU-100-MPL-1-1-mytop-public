@@ -23,7 +23,7 @@ typedef struct top_flags
 {
     double delay;
     int UID;
-    size_t frames;
+    long frames;
 } top_flags_t;
 
 typedef struct system_info
