@@ -63,20 +63,19 @@ void assign_user(top_flags_t *flags, int *error, char *username)
     char *username_formatted = ajust_username(error, username);
     char *username_buff;
 
-    if (*error < 0)
+    if (*error < 0) {
+        pretty_free(2, passwd_buff, username_formatted);
         return;
+    }
     username_buff = strstr(passwd_buff, username_formatted);
-    if (username_formatted)
-        free(username_formatted);
     if (!username_buff || !is_username(username_buff, passwd_buff)) {
-        free(passwd_buff);
+        pretty_free(2, username_formatted, passwd_buff);
         *error = -1;
         return;
     }
     username_buff += (strlen(username) + 3);
     flags->UID = atoi(username_buff);
-    if (passwd_buff)
-        free(passwd_buff);
+    pretty_free(2, passwd_buff, username_formatted);
     return;
 }
 

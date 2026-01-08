@@ -12,6 +12,7 @@
 
 int log_error(char *message);
 void *safe_alloc(size_t size, int *error, size_t type);
+void pretty_free(size_t count, ...);
 
 int handle_h_flag(void);
 int flags_handler(top_flags_t *flags, int *error, int ac, char **av);

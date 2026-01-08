@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <stdarg.h>
 
 int log_error(char *message)
 {
@@ -27,4 +28,20 @@ void *safe_alloc(size_t size, int *error, size_t type)
         return NULL;
     }
     return value;
+}
+
+void pretty_free(size_t count, ...)
+{
+    va_list ap;
+    void *value = NULL;
+
+    va_start(ap, count);
+    for (int i = 0; i < count; i++)
+    {
+        value = va_arg(ap, void *);
+        if (value)
+            free(value);
+        value = NULL;
+    }
+    va_end(ap);
 }
