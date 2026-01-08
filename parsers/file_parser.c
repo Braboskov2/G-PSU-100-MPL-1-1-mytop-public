@@ -36,6 +36,7 @@ char *get_file_buffer(int *error, char *path)
         return NULL;
     }
     buffer = (char *)safe_alloc(file_size, error, 1);
+    buffer[file_size] = '\0';
     if (error < 0)
         return NULL;
     if (read(fd, buffer, file_size) < file_size) {

@@ -69,6 +69,7 @@ void assign_user(top_flags_t *flags, int *error, char *username)
     if (username_formatted)
         free(username_formatted);
     if (!username_buff || !is_username(username_buff, passwd_buff)) {
+        free(passwd_buff);
         *error = -1;
         return;
     }
