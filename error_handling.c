@@ -36,8 +36,7 @@ void pretty_free(size_t count, ...)
     void *value = NULL;
 
     va_start(ap, count);
-    for (int i = 0; i < count; i++)
-    {
+    for (int i = 0; i < count; i++) {
         value = va_arg(ap, void *);
         if (value)
             free(value);
