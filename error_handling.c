@@ -17,3 +17,14 @@ int log_error(char *message)
     write(2, message, size);
     return 84;
 }
+
+void *safe_alloc(size_t size, int *error, size_t type)
+{
+    void *value = malloc(type * (size + 1));
+
+    if (!value) {
+        *error = -1;
+        return NULL;
+    }
+    return value;
+}
