@@ -21,4 +21,8 @@ typedef struct collector
     struct collector *next;
 } collector_t;
 
+void collector_clear(collector_t **collector);
+void collector_add(collector_t **collector, void *data);
+collector_t *init_collector(void);
+
 #endif /* !GARBAGE_COLLECTOR_H_ */

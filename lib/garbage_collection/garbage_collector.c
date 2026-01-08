@@ -74,17 +74,3 @@ void collector_clear(collector_t **collector)
     buffer = (*collector)->next;
     pretty_free(2, (*collector)->data, (*collector));
 }
-
-int main(void)
-{
-    char *test_1 = malloc(sizeof(char) * 32);
-    char *test_2 = malloc(sizeof(char) * 12);
-    char *test_3 = malloc(sizeof(char) * 2);
-    collector_t *collector = init_collector();
-
-    collector_add(&collector, test_1);
-    collector_add(&collector, test_2);
-    collector_add(&collector, test_3);
-    collector_clear(&collector);
-    return 0;
-}

@@ -2,3 +2,4 @@ my_top
 *.vscode
 vgcore*
 a.out
+collector.a

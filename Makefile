@@ -14,6 +14,8 @@ SRC		=	error_handling.c	\
 
 MAIN	=	main.c
 
+LIB		=	./lib/collector.a
+
 OBJ		=	$(SRC:.c=.o)
 
 NAME	=	my_top
@@ -25,12 +27,15 @@ TEST_FLAGS	=	--coverage -lcriterion
 all:		$(NAME)
 
 $(NAME):
-	epiclang $(SRC) $(MAIN) -Wall -I./include/ -lm -lcrypt -o $(NAME)
+	make -f Makefile -C ./lib/garbage_collection/ all clean
+	epiclang $(SRC) $(MAIN) -Wall -I./include/ $(LIB) -lm -lcrypt -o $(NAME)
 
 clean:
+	make -f Makefile -C ./lib/garbage_collection/ clean
 	rm -f $(OBJ)
 
 fclean:	clean
+	make -f Makefile -C ./lib/garbage_collection/ fclean
 	rm -f $(NAME)
 
 re:	fclean all

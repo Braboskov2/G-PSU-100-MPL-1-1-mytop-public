@@ -5,6 +5,7 @@
 ** parser_params
 */
 
+#include "garbage_collector.h"
 #include "top.h"
 #include <stdio.h>
 #include <stddef.h>
