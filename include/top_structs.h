@@ -19,6 +19,21 @@ typedef enum memory_display
     EIB
 } memory_display_t;
 
+typedef enum time_display
+{
+    BASIC,
+    DAYS,
+    MINUTES
+} time_display_t;
+
+typedef struct top_time
+{
+    int hour;
+    int min;
+    int sec;
+    time_display_t type;
+} top_time_t;
+
 typedef struct top_flags
 {
     double delay;
@@ -28,12 +43,12 @@ typedef struct top_flags
 
 typedef struct system_info
 {
-    long double clock;
-    long double uptime;
+    top_time_t current_time;
+    top_time_t uptime;
     size_t logged_users;
     double *load_average;
     unsigned int *tasks;
-    double *cpu_usage;
+    long long *cpu_usage;
     long double *ram_usage;
     double *swap_usage;
     memory_display_t ram_display;
@@ -51,7 +66,7 @@ typedef struct process_info
     char process_status;
     double cpu_usage;
     double ram_usage;
-    long double uptime;
+    top_time_t uptime;
     char *pname;
     memory_display_t ram_display;
 } process_info_t;

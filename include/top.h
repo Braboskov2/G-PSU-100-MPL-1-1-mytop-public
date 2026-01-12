@@ -8,6 +8,7 @@
 #ifndef TOP_H_
     #define TOP_H_
     #define UID_PATH "/etc/passwd"
+    #define UPTIME_PATH "/proc/uptime"
     #include "top_structs.h"
     #include "garbage_collector.h"
 
