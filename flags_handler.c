@@ -6,6 +6,7 @@
 */
 
 #include "top.h"
+#include "garbage_collector.h"
 #include <stdio.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -28,17 +29,24 @@ int handle_h_flag(void)
 static void single_flag_handler(top_flags_t *flags,
     int *error, char flag, char *value)
 {
+    collector_t *collector = init_collector();
+
     switch (flag) {
         case 'U':
-            return assign_user(flags, error, value);
+            assign_user(flags, error, value, &collector);
+            break;
         case 'd':
-            return assign_delay(flags, error, value);
+            assign_delay(flags, error, value);
+            break;
         case 'n':
-            return assign_frames(flags, error, value);
+            assign_frames(flags, error, value);
+            break;
         default:
             *error = -1;
-            return;
+            break;
     }
+    collector_clear(&collector);
+    return;
 }
 
 int flags_handler(top_flags_t *flags, int *error, int ac, char **av)

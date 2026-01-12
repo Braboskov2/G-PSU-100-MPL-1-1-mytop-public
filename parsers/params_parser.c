@@ -29,7 +29,7 @@ static int is_valid_username(char *username)
     return 1;
 }
 
-static char *ajust_username(int *error, char *initial)
+static char *ajust_username(int *error, char *initial, collector_t **collector)
 {
     int username_size = strlen(initial);
     char *final;
@@ -41,6 +41,7 @@ static char *ajust_username(int *error, char *initial)
     final = (char *)safe_alloc(username_size + 1, error, 1);
     if (*error < 0)
         return NULL;
+    collector_add(collector, final);
     for (int i = 0; i < username_size; i++)
         final[i] = initial[i];
     final[username_size] = ':';
@@ -58,25 +59,22 @@ static int is_username(char *username_buffer, char *buffer)
     return 0;
 }
 
-void assign_user(top_flags_t *flags, int *error, char *username)
+void assign_user(top_flags_t *flags, int *error,
+    char *username, collector_t **collector)
 {
-    char *passwd_buff = get_file_buffer(error, UID_PATH);
-    char *username_formatted = ajust_username(error, username);
+    char *passwd_buff = get_file_buffer(error, UID_PATH, collector);
+    char *username_formatted = ajust_username(error, username, collector);
     char *username_buff;
 
-    if (*error < 0) {
-        pretty_free(2, passwd_buff, username_formatted);
+    if (*error < 0)
         return;
-    }
     username_buff = strstr(passwd_buff, username_formatted);
     if (!username_buff || !is_username(username_buff, passwd_buff)) {
-        pretty_free(2, username_formatted, passwd_buff);
         *error = -1;
         return;
     }
     username_buff += (strlen(username) + 3);
     flags->UID = atoi(username_buff);
-    pretty_free(2, passwd_buff, username_formatted);
     return;
 }
 

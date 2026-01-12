@@ -34,6 +34,8 @@ collector_t *init_collector(void)
 {
     collector_t *collector = malloc(sizeof(collector_t));
 
+    if (!collector)
+        return NULL;
     collector->data = NULL;
     collector->next = NULL;
     return collector;
@@ -42,8 +44,11 @@ collector_t *init_collector(void)
 void collector_add(collector_t **collector, void *data)
 {
     collector_t *new_node;
-    collector_t *buffer = (*collector);
+    collector_t *buffer;
 
+    if (!collector || !(*collector))
+        return;
+    buffer = (*collector);
     if (!(*collector)->data) {
         (*collector)->data = data;
         return;
@@ -58,9 +63,13 @@ void collector_add(collector_t **collector, void *data)
 
 void collector_clear(collector_t **collector)
 {
-    collector_t *last = (*collector)->next;
-    collector_t *buffer = (*collector);
+    collector_t *last;
+    collector_t *buffer;
 
+    if (!collector || !(*collector))
+        return;
+    last = (*collector)->next;
+    buffer = (*collector);
     while ((*collector)->next) {
         while (last->next) {
             last = last->next;

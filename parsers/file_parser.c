@@ -25,7 +25,7 @@ static size_t get_file_size(int *error, char *path)
     return fs.st_size;
 }
 
-char *get_file_buffer(int *error, char *path)
+char *get_file_buffer(int *error, char *path, collector_t **collector)
 {
     size_t file_size = get_file_size(error, path);
     int fd = open(path, O_RDONLY);
@@ -36,6 +36,8 @@ char *get_file_buffer(int *error, char *path)
         return NULL;
     }
     buffer = (char *)safe_alloc(file_size, error, 1);
+    if (collector)
+        collector_add(collector, buffer);
     buffer[file_size] = '\0';
     if (error < 0)
         return NULL;
