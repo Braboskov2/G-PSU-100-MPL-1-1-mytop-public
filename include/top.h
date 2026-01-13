@@ -9,6 +9,9 @@
     #define TOP_H_
     #define UID_PATH "/etc/passwd"
     #define UPTIME_PATH "/proc/uptime"
+    #define PROC_FOLDER "/proc/"
+    #define FILE_STATUS "/proc/%s/status"
+    #define LOAD_PATH "/proc/loadavg"
     #include "top_structs.h"
     #include "garbage_collector.h"
 
@@ -25,4 +28,13 @@ void assign_user(top_flags_t *flags, int *error,
     char *username, collector_t **collector);
 void assign_delay(top_flags_t *flags, int *error, char *delay);
 void assign_frames(top_flags_t *flags, int *error, char *frames);
+
+double *init_load(int *error);
+void update_load(double **load, int *error);
+
+unsigned int *init_tasks(int *error);
+void update_tasks(unsigned int **tasks, int *error);
+
+char **get_current_process(char *pathfile, int *error, collector_t **collector);
+int file_count(char *pathfile);
 #endif /* !TOP_H_ */

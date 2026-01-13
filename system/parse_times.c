@@ -18,8 +18,8 @@
 
 void update_clock(top_time_t *values)
 {
-    time_t current  = time(NULL);
-    struct tm *local = localtime(current);
+    time_t current = time(NULL);
+    struct tm *local = localtime(&current);
 
     values->hour = local->tm_hour;
     values->min = local->tm_min;
@@ -31,18 +31,20 @@ void update_clock(top_time_t *values)
 
 void update_uptime(top_time_t *values, int *error)
 {
-    long uptime = get_file_buffer(error, UPTIME_PATH, NULL);
+    char *uptime = get_file_buffer(error, UPTIME_PATH, NULL);
+    long time = 0.0;
 
     if (*error < 0)
         return;
-    values->hour = uptime / 3600;
-    values->min = (uptime % 3600) / 60;
-    values->sec = (uptime % 3600) % 60;
+    time = atol(uptime);
+    values->hour = time / 3600;
+    values->min = (time % 3600) / 60;
+    values->sec = (time % 3600) % 60;
     values->type = BASIC;
     if (values->hour == 0)
         values->type = MINUTES;
     if (values->hour >= 24)
-        values->type == DAYS;
+        values->type = DAYS;
     pretty_free(1, uptime);
     return;
 }

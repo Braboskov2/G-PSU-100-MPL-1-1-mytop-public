@@ -5,12 +5,17 @@
 ## Makefile
 ##
 
-PARSE_FLDR = parsers
+PARSE_FLDR	=	parsers
+SYS_FLDR	=	system
 
 SRC		=	error_handling.c	\
 			flags_handler.c		\
 			$(PARSE_FLDR)/params_parser.c		\
 			$(PARSE_FLDR)/file_parser.c			\
+			$(PARSE_FLDR)/proc_parser.c			\
+			$(SYS_FLDR)/parse_load.c		\
+			$(SYS_FLDR)/parse_tasks.c		\
+			$(SYS_FLDR)/parse_times.c		\
 
 MAIN	=	main.c
 
