@@ -14,7 +14,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-static size_t get_file_size(int *error, char *path)
+size_t get_file_size(int *error, char *path)
 {
     struct stat fs;
 

@@ -22,6 +22,7 @@ void pretty_free(size_t count, ...);
 int handle_h_flag(void);
 int flags_handler(top_flags_t *flags, int *error, int ac, char **av);
 
+size_t get_file_size(int *error, char *path);
 char *get_file_buffer(int *error, char *path, collector_t **collector);
 
 void assign_user(top_flags_t *flags, int *error,
@@ -37,4 +38,6 @@ void update_tasks(unsigned int **tasks, int *error);
 
 char **get_current_process(char *pathfile, int *error, collector_t **collector);
 int file_count(char *pathfile);
+
+int get_active_users(int *error, collector_t **collector);
 #endif /* !TOP_H_ */
