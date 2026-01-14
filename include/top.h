@@ -13,6 +13,7 @@
     #define FILE_STATUS "/proc/%s/status"
     #define LOAD_PATH "/proc/loadavg"
     #define CPU_PATH "/proc/stat"
+    #define MEM_PATH "/proc/meminfo"
     #include "top_structs.h"
     #include "garbage_collector.h"
 
@@ -48,4 +49,8 @@ int get_active_users(int *error);
 
 double *update_cpu_usage(long long **snapshot, int *error);
 long long *init_cpu_usage(int *error);
+
+long long *init_mem(int *error);
+void update_mem(long long **mem, int *error);
+void update_swap(long long **swap, int *error);
 #endif /* !TOP_H_ */

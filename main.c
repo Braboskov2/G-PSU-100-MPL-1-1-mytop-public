@@ -22,8 +22,23 @@ static void test_cpu(int *error)
     usleep(200000);
     feur = update_cpu_usage(&snap, error);
     printf("Total ticks : %lld - Idle ticks : %lld\n", snap[0], snap[4]);
-    printf("Idle usage : %.2lf%% - Current usage : %.2lf%%\n", feur[3], 100.0 - feur[3]);
+    printf("Idle usage : %.2lf%% - Current usage : %.2lf%%\n",
+        feur[3], 100.0 - feur[3]);
     pretty_free(2, feur, snap);
+}
+
+static void test_mem(int *error)
+{
+    long long *mem = init_mem(error);
+    long long *swap = init_mem(error);
+
+    update_mem(&mem, error);
+    update_swap(&swap, error);
+    printf("Tot : %lld | free : %lld | used : %lld | "
+        "Buff/Cached : %lld\n", mem[0], mem[1], mem[2], mem[3]);
+    printf("Tot : %lld | free : %lld | used : %lld | "
+        "avail mem : %lld\n", swap[0], swap[1], swap[2], swap[3]);
+    pretty_free(2, mem, swap);
 }
 
 static void tests(int *error)
@@ -44,6 +59,7 @@ static void tests(int *error)
     update_load(&load, error);
     printf("load : %lf, %lf, %lf\n", load[0], load[1], load[2]);
     test_cpu(error);
+    test_mem(error);
     pretty_free(2, tasks, load);
 }
 

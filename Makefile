@@ -18,6 +18,7 @@ SRC		=	error_handling.c	\
 			$(SYS_FLDR)/parse_times.c		\
 			$(SYS_FLDR)/parse_users.c		\
 			$(SYS_FLDR)/parse_cpu.c			\
+			$(SYS_FLDR)/parse_mem.c			\
 
 MAIN	=	main.c
 

@@ -49,8 +49,8 @@ typedef struct system_info
     double *load_average;
     unsigned int *tasks;
     long long *cpu_usage;
-    long double *ram_usage;
-    double *swap_usage;
+    long long *ram_usage;
+    long long *swap_usage;
     memory_display_t ram_display;
 } system_info_t;
 
