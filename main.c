@@ -13,6 +13,19 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+static void test_cpu(int *error)
+{
+    double *feur;
+    long long *snap = init_cpu_usage(error);
+
+    printf("Total ticks : %lld - Idle ticks : %lld\n", snap[0], snap[4]);
+    usleep(200000);
+    feur = update_cpu_usage(&snap, error);
+    printf("Total ticks : %lld - Idle ticks : %lld\n", snap[0], snap[4]);
+    printf("Idle usage : %.2lf%% - Current usage : %.2lf%%\n", feur[3], 100.0 - feur[3]);
+    pretty_free(2, feur, snap);
+}
+
 static void tests(int *error)
 {
     unsigned int *tasks = init_tasks(error);
@@ -30,6 +43,7 @@ static void tests(int *error)
         tasks[2], tasks[3], tasks[4], tasks[5]);
     update_load(&load, error);
     printf("load : %lf, %lf, %lf\n", load[0], load[1], load[2]);
+    test_cpu(error);
     pretty_free(2, tasks, load);
 }
 

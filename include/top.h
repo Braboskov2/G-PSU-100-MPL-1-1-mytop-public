@@ -12,6 +12,7 @@
     #define PROC_FOLDER "/proc/"
     #define FILE_STATUS "/proc/%s/status"
     #define LOAD_PATH "/proc/loadavg"
+    #define CPU_PATH "/proc/stat"
     #include "top_structs.h"
     #include "garbage_collector.h"
 
@@ -44,4 +45,7 @@ void update_uptime(top_time_t *values, int *error);
 void update_clock(top_time_t *values);
 
 int get_active_users(int *error);
+
+double *update_cpu_usage(long long **snapshot, int *error);
+long long *init_cpu_usage(int *error);
 #endif /* !TOP_H_ */
