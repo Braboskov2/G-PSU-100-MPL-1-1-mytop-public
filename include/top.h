@@ -24,6 +24,7 @@ int flags_handler(top_flags_t *flags, int *error, int ac, char **av);
 
 size_t get_file_size(int *error, char *path);
 char *get_file_buffer(int *error, char *path, collector_t **collector);
+char *get_system_file(int *error, char *path);
 
 void assign_user(top_flags_t *flags, int *error,
     char *username, collector_t **collector);
@@ -39,5 +40,8 @@ void update_tasks(unsigned int **tasks, int *error);
 char **get_current_process(char *pathfile, int *error, collector_t **collector);
 int file_count(char *pathfile);
 
-int get_active_users(int *error, collector_t **collector);
+void update_uptime(top_time_t *values, int *error);
+void update_clock(top_time_t *values);
+
+int get_active_users(int *error);
 #endif /* !TOP_H_ */

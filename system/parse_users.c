@@ -16,24 +16,31 @@
 #include <sys/stat.h>
 #include <stdarg.h>
 
-int get_active_users(int *error, collector_t **collector)
+static int get_users_count(char *file_buff, int size)
 {
-    char *file_buffer = get_file_buffer(error, "/var/run/utmp", NULL);
-    char *buff;
-    int size = get_file_size(error, "/var/run/utmp");
-    char buffer[384] = {0};
-    int type = 0;
     int counter = 0;
+    char buffer[384] = {0};
 
-    buff = file_buffer;
     for (int j = 0; j < size; j++) {
         for (int i = 0; i < 384; i++) {
-            buffer[i] = *buff;
-            buff++;
+            buffer[i] = *file_buff;
+            file_buff++;
         }
-        type = *(int *)buffer;
-        counter += (type == 7) ? 1 : 0;
+        counter += (*(int *)file_buff == 7) ? 1 : 0;
         j += 383;
     }
+    return counter;
+}
+
+int get_active_users(int *error)
+{
+    char *file_buffer = get_file_buffer(error, "/var/run/utmp", NULL);
+    int size = get_file_size(error, "/var/run/utmp");
+    int counter = 0;
+
+    if (!file_buffer || size <= 0 || *error < 0)
+        return -1;
+    counter = get_users_count(file_buffer, size);
+    pretty_free(1, file_buffer);
     return counter;
 }

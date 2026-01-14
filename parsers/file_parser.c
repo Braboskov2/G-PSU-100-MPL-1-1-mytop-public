@@ -48,3 +48,27 @@ char *get_file_buffer(int *error, char *path, collector_t **collector)
     }
     return buffer;
 }
+
+char *get_system_file(int *error, char *path)
+{
+    int fd = open(path, O_RDONLY);
+    char buffer[8192];
+
+    if (fd < 0) {
+        *error = -1;
+        return NULL;
+    }
+    for (int i = 0; i < sizeof(buffer); i++)
+        buffer[i] = '\0';
+    if (error < 0) {
+        close(fd);
+        return NULL;
+    }
+    if (read(fd, buffer, sizeof(buffer) - 1) <= 0) {
+        close(fd);
+        *error = -1;
+        return NULL;
+    }
+    close(fd);
+    return strdup(buffer);
+}

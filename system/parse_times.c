@@ -25,13 +25,12 @@ void update_clock(top_time_t *values)
     values->min = local->tm_min;
     values->sec = local->tm_sec;
     values->type = BASIC;
-    pretty_free(1, local);
     return;
 }
 
 void update_uptime(top_time_t *values, int *error)
 {
-    char *uptime = get_file_buffer(error, UPTIME_PATH, NULL);
+    char *uptime = get_system_file(error, UPTIME_PATH);
     long time = 0.0;
 
     if (*error < 0)

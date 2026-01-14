@@ -13,6 +13,26 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+static void tests(int *error)
+{
+    unsigned int *tasks = init_tasks(error);
+    double *load = init_load(error);
+    top_time_t time = {0, 0, 0, 0};
+
+    printf("Active users : %d\n", get_active_users(error));
+    update_clock(&time);
+    printf("Clock : %d:%d:%d\n", time.hour, time.min, time.sec);
+    update_uptime(&time, error);
+    printf("Uptime : %d:%d:%d\n", time.hour, time.min, time.sec);
+    printf("%d\n", file_count("/proc/"));
+    update_tasks(&tasks, error);
+    printf("Tasks : %u tot, %u - %u - %u - %u - %u\n", tasks[0], tasks[1],
+        tasks[2], tasks[3], tasks[4], tasks[5]);
+    update_load(&load, error);
+    printf("load : %lf, %lf, %lf\n", load[0], load[1], load[2]);
+    pretty_free(2, tasks, load);
+}
+
 int main(int ac, char **av)
 {
     top_flags_t flags = {3.0, -1, 0};
@@ -27,5 +47,8 @@ int main(int ac, char **av)
             return log_error("A problem occured while parsing flags\n");
     printf("Delay: %lf\nUID: %d\nFrames: %ld\n", flags.delay,
         flags.UID, flags.frames);
+    tests(&error);
+    if (error < 0)
+        return 84;
     return 0;
 }

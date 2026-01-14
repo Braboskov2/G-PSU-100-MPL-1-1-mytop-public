@@ -34,7 +34,7 @@ all:		$(NAME)
 
 $(NAME):
 	make -f Makefile -C ./lib/garbage_collection/ all clean
-	epiclang $(SRC) $(MAIN) -Wall -I./include/ $(LIB) -lm -lcrypt -o $(NAME)
+	epiclang $(SRC) $(MAIN) -Wall -g3 -I./include/ $(LIB) -lm -lcrypt -o $(NAME)
 
 clean:
 	make -f Makefile -C ./lib/garbage_collection/ clean

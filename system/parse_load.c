@@ -34,7 +34,7 @@ static void clear_load(double **load)
 
 void update_load(double **load, int *error)
 {
-    char *load_buff = get_file_buffer(error, LOAD_PATH, NULL);
+    char *load_buff = get_system_file(error, LOAD_PATH);
     char *temp_buff;
 
     if (!load || *error < 0)

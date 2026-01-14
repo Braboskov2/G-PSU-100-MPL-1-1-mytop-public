@@ -13,12 +13,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stddef.h>
+#include <stdio.h>
 #include <sys/stat.h>
 
 static int is_process(char *file_name)
 {
     while (*file_name) {
-        if (*file_name < 0 || *file_name > 9)
+        if (*file_name < '0' || *file_name > '9')
             return 0;
         file_name++;
     }
@@ -52,7 +53,7 @@ static char **init_pid_table(char *path, int *error, collector_t **collector)
     int dir_size = file_count(path);
     char **value;
 
-    value = (char **)safe_alloc(dir_size, error, 8);
+    value = (char **)safe_alloc(dir_size, error, sizeof(char *));
     if (!value || *error < 0)
         return NULL;
     collector_add(collector, value);
@@ -76,6 +77,10 @@ char **get_current_process(char *pathfile, int *error, collector_t **collector)
             strdup(dir_files->d_name) : NULL;
         collector_add(collector, value[i]);
         dir_files = readdir(dir);
+    }
+    if (closedir(dir) < 0) {
+        *error = -1;
+        return NULL;
     }
     return value;
 }
