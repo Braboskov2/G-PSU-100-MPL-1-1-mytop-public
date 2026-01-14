@@ -5,56 +5,60 @@
 ## Makefile
 ##
 
-PARSE_FLDR	=	parsers
-SYS_FLDR	=	system
+CC			=	epiclang
 
-SRC		=	error_handling.c	\
-			flags_handler.c		\
-			$(PARSE_FLDR)/params_parser.c		\
-			$(PARSE_FLDR)/file_parser.c			\
-			$(PARSE_FLDR)/proc_parser.c			\
-			$(SYS_FLDR)/parse_load.c		\
-			$(SYS_FLDR)/parse_tasks.c		\
-			$(SYS_FLDR)/parse_times.c		\
-			$(SYS_FLDR)/parse_users.c		\
-			$(SYS_FLDR)/parse_cpu.c			\
-			$(SYS_FLDR)/parse_mem.c			\
+PARSE_FLDR	=	./parsers/
+SYS_FLDR	=	./system/
+GRAPH_FLDR	=	./graphical/
+LIB_FLDR	=	./lib/
 
-MAIN	=	main.c
+INCLUDE		=	-I./include/
 
-LIB		=	./lib/collector.a
+SRC			=	error_handling.c	\
+				flags_handler.c		\
+				$(PARSE_FLDR)/params_parser.c		\
+				$(PARSE_FLDR)/file_parser.c			\
+				$(PARSE_FLDR)/proc_parser.c			\
+				$(SYS_FLDR)/parse_load.c		\
+				$(SYS_FLDR)/parse_tasks.c		\
+				$(SYS_FLDR)/parse_times.c		\
+				$(SYS_FLDR)/parse_users.c		\
+				$(SYS_FLDR)/parse_cpu.c			\
+				$(SYS_FLDR)/parse_mem.c			\
 
-OBJ		=	$(SRC:.c=.o)
+MAIN		=	main.c
 
-NAME	=	my_top
+LIBA		=	$(LIB_FLDR)collector.a
 
-TEST_FILES	=	tests/test_sudo.c
-TEST_BIN	=	./unit_tests
-TEST_FLAGS	=	--coverage -lcriterion
+LIB			=	-lm -lcrypt -lncurses
+
+CFLAGS		=	-Wall -g3 $(INCLUDE) -o $(NAME)
+
+OBJ			=	$(SRC:.c=.o)
+
+NAME		=	./my_top
+
+MAKEFC		=	make -f Makefile -C
+
+RMF			=	rm -f
 
 all:		$(NAME)
 
-$(NAME):
-	make -f Makefile -C ./lib/garbage_collection/ all clean
-	epiclang $(SRC) $(MAIN) -Wall -g3 -I./include/ $(LIB) -lm -lcrypt -o $(NAME)
+$(NAME):	liba $(OBJ)
+	$(CC) $(SRC) $(MAIN) $(LIBA) $(LIB) $(CFLAGS)
+
+liba:
+	$(MAKEFC) $(LIB_FLDR)garbage_collection/ re
+
+%o:			%.c
+	$(CC) $(LIB) -o $< -c $@
 
 clean:
-	make -f Makefile -C ./lib/garbage_collection/ clean
-	rm -f $(OBJ)
+	$(MAKEFC) $(LIB_FLDR)garbage_collection/ clean
+	$(RMF) $(OBJ)
 
-fclean:	clean
-	make -f Makefile -C ./lib/garbage_collection/ fclean
-	rm -f $(NAME)
+fclean:		clean
+	$(MAKEFC) $(LIB_FLDR)garbage_collection/ fclean
+	$(RMF) $(NAME)
 
-re:	fclean all
-
-unit_tests:
-	gcc $(TEST_FILES) $(SRC) -Iinclude/ $(LIB) $(TEST_FLAGS) -o $(TEST_BIN)
-
-tests_run:	unit_tests
-	$(TEST_BIN)
-
-tests_clean: 
-	rm -f ./unit_tests*
-
-tests_re: tests_clean tests_run
+re:			fclean all
