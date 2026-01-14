@@ -53,4 +53,7 @@ long long *init_cpu_usage(int *error);
 long long *init_mem(int *error);
 void update_mem(long long **mem, int *error);
 void update_swap(long long **swap, int *error);
+
+double *update_system(system_info_t **sys_info, int *error);
+system_info_t *init_system(int *error);
 #endif /* !TOP_H_ */
