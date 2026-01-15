@@ -20,8 +20,10 @@ system_info_t *init_system(int *error)
     top_time_t uptime = {0, 0, 0, 0};
     system_info_t *system = malloc(sizeof(system_info_t));
 
-    if (!system || !error)
+    if (!system || !error || *error < 0) {
+        pretty_free(1, system);
         return NULL;
+    }
     system->cpu_usage = init_cpu_usage(error);
     system->current_time = clock;
     system->uptime = uptime;
