@@ -3,3 +3,4 @@ my_top
 vgcore*
 a.out
 collector.a
+*.o
