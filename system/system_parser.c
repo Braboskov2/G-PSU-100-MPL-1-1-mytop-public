@@ -33,8 +33,6 @@ system_info_t *init_system(int *error)
     system->swap_usage = init_mem(error);
     system->ram_display = MIB;
     system->tasks = init_tasks(error);
-    if (*error < 0)
-        return NULL;
     return system;
 }
 
@@ -54,7 +52,7 @@ double *update_system(system_info_t **sys_info, int *error)
         return NULL;
     cpu_usage = update_cpu_usage(&(*sys_info)->cpu_usage, error);
     (*sys_info)->logged_users = get_active_users(error);
-    if (*error < 0)
+    if (!cpu_usage || *error < 0)
         return NULL;
     return cpu_usage;
 }
