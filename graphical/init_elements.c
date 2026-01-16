@@ -6,7 +6,8 @@
 */
 #include "top_structs.h"
 #include "stdio.h"
-
+    #include "top.h"
+    
 static int init_windows(ncurses_t *ncurses_elem)
 {
     double sr = ncurses_elem->sysratio;
@@ -39,8 +40,7 @@ int init_elem(ncurses_t *ncurses_elem)
     cchar_t *my_cchars = malloc(sizeof(cchar_t) * 2);
 
     if (init_special_cchar(my_cchars)) {
-        if (my_cchars)
-            free(my_cchars);
+        pretty_free(1, my_cchars);
         return -1;
     }
     ncurses_elem->sysratio = (double)(2.0 / 5.0);
@@ -52,3 +52,4 @@ int init_elem(ncurses_t *ncurses_elem)
     ncurses_elem->my_specials = my_cchars;
     return 0;
 }
+
