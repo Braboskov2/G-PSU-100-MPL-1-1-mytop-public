@@ -7,24 +7,25 @@
 #include <locale.h>
 #include <ncursesw/curses.h>
 
-void curses_on(void)
+int curses_on(void)
 {
-    setlocale(LC_ALL, "en_US.UTF-8");
-    initscr();
+    if (!setlocale(LC_ALL, "en_US.UTF-8"))
+        return 1;
+    if (!initscr())
+        return 1;
     timeout(100);
-    cbreak();
-    noecho();
-    keypad(stdscr, TRUE);
-    curs_set(0);
+    if (cbreak() || noecho() || curs_set(0) || keypad(stdscr, TRUE))
+        return 1;
+    return 0;
 }
 
-void curses_off(void)
+int curses_off(void)
 {
-    curs_set(1);
-    keypad(stdscr, FALSE);
-    echo();
-    nocbreak();
-    erase();
-    refresh();
-    endwin();
+    if (nocbreak() || echo() || curs_set(1) || keypad(stdscr, FALSE))
+        return 1;
+    if (notimeout(stdscr, FALSE) || erase() || refresh())
+        return 1;
+    if (endwin())
+        return 1;
+    return 0;
 }
