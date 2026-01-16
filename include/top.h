@@ -53,4 +53,9 @@ long long *init_cpu_usage(int *error);
 long long *init_mem(int *error);
 void update_mem(long long **mem, int *error);
 void update_swap(long long **swap, int *error);
+
+int update_terminal(ncurses_t *ncurses_elem);
+int init_elem(ncurses_t *ncurses_elem);
+void curses_on(void);
+void curses_off(void);
 #endif /* !TOP_H_ */

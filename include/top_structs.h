@@ -7,8 +7,9 @@
 
 #ifndef TOP_STRUCTS_H_
     #define TOP_STRUCTS_H_
-    #include <stddef.h>
-
+    #define _XOPEN_SOURCE_EXTENDED
+    #include <stdlib.h>
+    #include <ncurses.h>
 typedef enum memory_display
 {
     KIB,
@@ -70,6 +71,15 @@ typedef struct process_info
     char *pname;
     memory_display_t ram_display;
 } process_info_t;
+
+typedef struct ncurses
+{
+    WINDOW *sysinfo;
+    double sysratio;
+    WINDOW *process;
+    double prcratio;
+    cchar_t *my_specials;
+} ncurses_t;
 
 typedef struct top
 {
