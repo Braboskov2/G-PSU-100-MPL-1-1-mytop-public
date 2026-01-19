@@ -39,7 +39,6 @@ int init_elem(ncurses_t *ncurses_elem)
     cchar_t *my_cchars = malloc(sizeof(cchar_t) * 2);
 
     if (init_special_cchar(my_cchars)) {
-        pretty_free(1, my_cchars);
         return -1;
     }
     ncurses_elem->sysratio = (double)(2.0 / 5.0);
