@@ -11,6 +11,8 @@
     #define UPTIME_PATH "/proc/uptime"
     #define PROC_FOLDER "/proc/"
     #define FILE_STATUS "/proc/%s/status"
+    #define FILE_STAT "/proc/%s/stat"
+    #define PID_FOLDER "/proc/%s"
     #define LOAD_PATH "/proc/loadavg"
     #define CPU_PATH "/proc/stat"
     #define MEM_PATH "/proc/meminfo"
@@ -27,6 +29,9 @@ int flags_handler(top_flags_t *flags, int *error, int ac, char **av);
 size_t get_file_size(int *error, char *path);
 char *get_file_buffer(int *error, char *path, collector_t **collector);
 char *get_system_file(int *error, char *path);
+char *init_status_buffer(char *pid, int *error, collector_t **collector);
+char *init_stat_buffer(char *pid, int *error, collector_t **collector);
+char *init_user_buffer(char *pid, int *error, collector_t **collector);
 
 void assign_user(top_flags_t *flags, int *error,
     char *username, collector_t **collector);
@@ -53,6 +58,16 @@ long long *init_cpu_usage(int *error);
 long long *init_mem(int *error);
 void update_mem(long long **mem, int *error);
 void update_swap(long long **swap, int *error);
+
+double *update_system(system_info_t **sys_info, int *error);
+system_info_t *init_system(int *error);
+
+void update_status_info(process_info_t **tasks, char *pid_path, int *error);
+
+void update_stats_info(process_info_t **tasks, char *pid_path, int *error);
+
+process_info_t **init_processes(int *error, int *size);
+void update_processes(process_info_t ***processes, int *error, int *size);
 
 int update_terminal(ncurses_t *ncurses_elem);
 int init_elem(ncurses_t *ncurses_elem);

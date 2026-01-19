@@ -57,13 +57,13 @@ typedef struct system_info
 
 typedef struct process_info
 {
-    size_t pid;
-    size_t owneruid;
-    size_t priority;
-    size_t nice_value;
-    long double virtual_memory;
-    long double resident_memory;
-    long double shared_memory;
+    long pid;
+    unsigned int owneruid;
+    long priority;
+    long nice_value;
+    long long virtual_memory;
+    long long resident_memory;
+    long long shared_memory;
     char process_status;
     double cpu_usage;
     double ram_usage;

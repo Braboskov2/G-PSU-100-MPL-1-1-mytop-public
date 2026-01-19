@@ -7,9 +7,10 @@
 
 CC			=	epiclang
 
-PARSE_FLDR	=	./parsers/
-SYS_FLDR	=	./system/
-GRAPH_FLDR	=	./graphical/
+PARSE_FLDR	=	./parsers
+SYS_FLDR	=	./system
+PCS_FLDR	=	./processes
+GRAPH_FLDR	=	./graphical
 LIB_FLDR	=	./lib/
 
 INCLUDE		=	-I./include/
@@ -19,12 +20,16 @@ SRC			=	error_handling.c					\
 				$(PARSE_FLDR)/params_parser.c		\
 				$(PARSE_FLDR)/file_parser.c			\
 				$(PARSE_FLDR)/proc_parser.c			\
-				$(SYS_FLDR)/parse_load.c			\
-				$(SYS_FLDR)/parse_tasks.c			\
-				$(SYS_FLDR)/parse_times.c			\
-				$(SYS_FLDR)/parse_users.c			\
-				$(SYS_FLDR)/parse_cpu.c				\
-				$(SYS_FLDR)/parse_mem.c				\
+				$(SYS_FLDR)/parse_load.c		\
+				$(SYS_FLDR)/parse_tasks.c		\
+				$(SYS_FLDR)/parse_times.c		\
+				$(SYS_FLDR)/parse_users.c		\
+				$(SYS_FLDR)/parse_cpu.c			\
+				$(SYS_FLDR)/parse_mem.c			\
+				$(SYS_FLDR)/system_parser.c		\
+				$(PCS_FLDR)/parse_status.c		\
+				$(PCS_FLDR)/process_parser.c	\
+				$(PCS_FLDR)/parse_stats.c		\
 				$(GRAPH_FLDR)/init_elem.c 			\
 				$(GRAPH_FLDR)/ncurses_on_off.c		\
 				$(GRAPH_FLDR)/update_terminal.c		\
