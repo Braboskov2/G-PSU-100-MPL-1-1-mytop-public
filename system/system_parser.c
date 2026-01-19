@@ -62,6 +62,6 @@ void delete_system(system_info_t *sys)
 {
     if (!sys)
         return;
-    pretty_free(6, sys->cpu_usage, sys->load_average,
-        sys->ram_usage, sys->swap_usage, sys->tasks, sys);
+    pretty_free(7, sys->cpu_usage, sys->load_average,
+        sys->ram_usage, sys->swap_usage, sys->tasks, sys->cpu_ticks, sys);
 }

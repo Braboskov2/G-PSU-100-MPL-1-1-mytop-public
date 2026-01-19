@@ -24,6 +24,7 @@ static void get_process_user(process_info_t **tasks, char *path, int *error)
         return;
     }
     (*tasks)->owneruid = process.st_uid;
+    pretty_free(1, path);
 }
 
 static int is_process(char *file_name)

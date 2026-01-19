@@ -18,8 +18,11 @@ top_t *init_specs(int *error)
     }
     top->process_count = 0;
     top->process = init_processes(error, &top->process_count);
+    if (*error < 0)
+        return NULL;
     top->system = init_system(error);
-    printf("%d, %d\n", top->process_count, *error);
+    if (*error < 0)
+        return NULL;
     usleep(200000);
     update_processes(&top->process, error, &top->process_count);
     update_system(&top->system, error);
@@ -45,4 +48,6 @@ void delete_specs(top_t **top)
 {
     delete_processes((*top)->process, &(*top)->process_count);
     delete_system((*top)->system);
+    pretty_free(1, (*top));
+    (*top) = NULL;
 }
