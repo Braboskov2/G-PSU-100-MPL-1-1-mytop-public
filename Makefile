@@ -33,6 +33,7 @@ SRC			=	error_handling.c					\
 				$(GRAPH_FLDR)/init_elements.c 			\
 				$(GRAPH_FLDR)/ncurses_on_off.c		\
 				$(GRAPH_FLDR)/update_terminal.c		\
+				$(GRAPH_FLDR)/init_specs.c
 
 MAIN		=	main.c
 

@@ -17,7 +17,7 @@
 
 static void get_process_user(process_info_t **tasks, char *path, int *error)
 {
-    struct stat process;
+    struct stat process = {0};
 
     if (stat(path, &process) < 0) {
         *error = -1;
@@ -41,14 +41,16 @@ static void clear_old_processes(process_info_t **processes, int size)
     if (!processes)
         return;
     for (int i = 0; i < size; i++)
-        if (processes[i])
+        if (processes[i]) {
             pretty_free(2, processes[i]->pname, processes[i]);
+            processes[i] = NULL;
+        }
     pretty_free(1, processes);
 }
 
 static process_info_t *init_single_process(int *error, char *pid)
 {
-    process_info_t *task;
+    process_info_t *task = NULL;
 
     if (!error || *error < 0 || !pid || !is_process(pid))
         return NULL;
@@ -67,8 +69,8 @@ static process_info_t *init_single_process(int *error, char *pid)
 process_info_t **init_processes(int *error, int *size)
 {
     collector_t *collector = init_collector();
-    char **proc_buffer;
-    process_info_t **proc;
+    char **proc_buffer = NULL;
+    process_info_t **proc = NULL;
 
     if (!error || !collector || !size)
         return NULL;
@@ -87,8 +89,8 @@ process_info_t **init_processes(int *error, int *size)
 
 void update_processes(process_info_t ***processes, int *error, int *size)
 {
-    process_info_t **new;
-    process_info_t **buff;
+    process_info_t **new = NULL;
+    process_info_t **buff = NULL;
     int size_buff = 0;
 
     if (!error || !processes || !(*processes) || !size)
@@ -99,7 +101,8 @@ void update_processes(process_info_t ***processes, int *error, int *size)
         return;
     buff = (*processes);
     (*processes) = new;
-    clear_old_processes(buff, size_buff);
+    if (buff)
+        clear_old_processes(buff, size_buff);
     buff = NULL;
 }
 

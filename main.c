@@ -61,25 +61,17 @@ static void test_mem(int *error)
 
 static void tests(int *error)
 {
-    unsigned int *tasks = init_tasks(error);
-    double *load = init_load(error);
-    top_time_t time = {0, 0, 0, 0};
+    top_t *top = init_specs(error);
 
-    printf("Active users : %d\n", get_active_users(error));
-    update_clock(&time);
-    printf("Clock : %d:%d:%d\n", time.hour, time.min, time.sec);
-    update_uptime(&time, error);
-    printf("Uptime : %d:%d:%d\n", time.hour, time.min, time.sec);
-    printf("%d\n", file_count("/proc/"));
-    update_tasks(&tasks, error);
-    printf("Tasks : %u tot, %u - %u - %u - %u - %u\n", tasks[0], tasks[1],
-        tasks[2], tasks[3], tasks[4], tasks[5]);
-    update_load(&load, error);
-    printf("load : %lf, %lf, %lf\n", load[0], load[1], load[2]);
-    test_cpu(error);
-    test_mem(error);
-    test_user_functions(error);
-    pretty_free(2, tasks, load);
+    printf("%d", *error);
+    for (int i = 0; i < top->process_count; i++)
+        if (top->process[i])
+            printf("%ld - %s\n", top->process[i]->pid, top->process[i]->pname);
+    update_specs(top, error);
+    for (int i = 0; i < top->process_count; i++)
+        if (top->process[i])
+            printf("%ld - %s\n", top->process[i]->pid, top->process[i]->pname);
+    delete_specs(&top);
 }
 
 int main(int ac, char **av)

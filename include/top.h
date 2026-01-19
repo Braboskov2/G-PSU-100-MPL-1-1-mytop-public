@@ -71,6 +71,10 @@ process_info_t **init_processes(int *error, int *size);
 void update_processes(process_info_t ***processes, int *error, int *size);
 void delete_processes(process_info_t **process, int *size);
 
+top_t *init_specs(int *error);
+void update_specs(top_t *top, int *error);
+void delete_specs(top_t **top);
+
 int update_terminal(ncurses_t *ncurses_elem);
 int init_elem(ncurses_t *ncurses_elem);
 void curses_on(void);

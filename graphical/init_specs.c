@@ -10,41 +10,39 @@
 
 top_t *init_specs(int *error)
 {
-    int size = 0;
-    system_info_t *system = init_system(error);
-    process_info_t **process = init_processes(error, &size);
     top_t *top = malloc(sizeof(top_t));
 
     if (*error || !top) {
         pretty_free(1, top);
         return NULL;
     }
+    top->process_count = 0;
+    top->process = init_processes(error, &top->process_count);
+    top->system = init_system(error);
+    printf("%d, %d\n", top->process_count, *error);
     usleep(200000);
-    update_processes(&process, error, &size);
-    update_system(&system, error);
+    update_processes(&top->process, error, &top->process_count);
+    update_system(&top->system, error);
     if (*error) {
         pretty_free(1, top);
         return NULL;
     }
-    top->process = process;
-    top->system = system;
-    top->error = error;
-    top->process_count = &size;
+
     return top;
 }
 
-void update_specs(top_t *top)
+void update_specs(top_t *top, int *error)
 {
-    update_system(&top->system, top->error);
-    if (*(top->error))
+    update_system(&top->system, error);
+    if (*error)
         return;
-    update_processes(&top->process, top->error, top->process_count);
-    if (*(top->error))
+    update_processes(&top->process, error, &top->process_count);
+    if (*error)
         return;
 }
 
-void delete_specs(top_t *top)
+void delete_specs(top_t **top)
 {
-    delete_processes(top->process, top->process_count);
-    delete_system(top->system);
+    delete_processes((*top)->process, &(*top)->process_count);
+    delete_system((*top)->system);
 }
