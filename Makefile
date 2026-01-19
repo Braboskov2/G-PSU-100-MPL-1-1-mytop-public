@@ -7,9 +7,10 @@
 
 CC			=	epiclang
 
-PARSE_FLDR	=	./parsers/
-SYS_FLDR	=	./system/
-GRAPH_FLDR	=	./graphical/
+PARSE_FLDR	=	./parsers
+SYS_FLDR	=	./system
+PCS_FLDR	=	./processes
+GRAPH_FLDR	=	./graphical
 LIB_FLDR	=	./lib/
 
 INCLUDE		=	-I./include/
@@ -25,7 +26,10 @@ SRC			=	error_handling.c	\
 				$(SYS_FLDR)/parse_users.c		\
 				$(SYS_FLDR)/parse_cpu.c			\
 				$(SYS_FLDR)/parse_mem.c			\
-        $(SYS_FLDR)/system_parser.c		\
+				$(SYS_FLDR)/system_parser.c		\
+				$(PCS_FLDR)/parse_status.c		\
+				$(PCS_FLDR)/process_parser.c	\
+				$(PCS_FLDR)/parse_stats.c		\
 
 MAIN		=	main.c
 

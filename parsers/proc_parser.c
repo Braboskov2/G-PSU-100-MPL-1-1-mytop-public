@@ -84,3 +84,51 @@ char **get_current_process(char *pathfile, int *error, collector_t **collector)
     }
     return value;
 }
+
+char *init_status_buffer(char *pid, int *error, collector_t **collector)
+{
+    char *buffer = (char *)safe_alloc(strlen(FILE_STATUS) + strlen(pid) - 2,
+        error, sizeof(char));
+
+    if (!buffer || *error < 0) {
+        pretty_free(1, buffer);
+        return NULL;
+    }
+    if (collector)
+        collector_add(collector, buffer);
+    if (sprintf(buffer, FILE_STATUS, pid) <= 0)
+        *error = -1;
+    return buffer;
+}
+
+char *init_stat_buffer(char *pid, int *error, collector_t **collector)
+{
+    char *buffer = (char *)safe_alloc(strlen(FILE_STAT) + strlen(pid) - 2,
+        error, sizeof(char));
+
+    if (!buffer || *error < 0) {
+        pretty_free(1, buffer);
+        return NULL;
+    }
+    if (collector)
+        collector_add(collector, buffer);
+    if (sprintf(buffer, FILE_STAT, pid) <= 0)
+        *error = -1;
+    return buffer;
+}
+
+char *init_user_buffer(char *pid, int *error, collector_t **collector)
+{
+    char *buffer = (char *)safe_alloc(strlen(PID_FOLDER) + strlen(pid) - 2,
+        error, sizeof(char));
+
+    if (!buffer || *error < 0) {
+        pretty_free(1, buffer);
+        return NULL;
+    }
+    if (collector)
+        collector_add(collector, buffer);
+    if (sprintf(buffer, PID_FOLDER, pid) <= 0)
+        *error = -1;
+    return buffer;
+}

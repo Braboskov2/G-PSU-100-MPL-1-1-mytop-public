@@ -26,18 +26,6 @@ unsigned int *init_tasks(int *error)
     return tasks;
 }
 
-static char *init_status_buffer(char *pid, int *error, collector_t **collector)
-{
-    char *buffer = (char *)safe_alloc(strlen(FILE_STATUS) + strlen(pid) - 2,
-        error, sizeof(char));
-
-    if (!buffer || *error < 0)
-        return NULL;
-    collector_add(collector, buffer);
-    sprintf(buffer, FILE_STATUS, pid);
-    return buffer;
-}
-
 static void clear_tasks(unsigned int **tasks)
 {
     for (int i = 0; i < 6; i++)

@@ -13,6 +13,16 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+static void test_user_functions(int *error)
+{
+    int size = 0;
+    process_info_t **process = init_processes(error, &size);
+
+    for (int i = 0; i < size; i++)
+        if (process[i])
+            printf("%ld\n", process[i]->pid);
+}
+
 static void test_cpu(int *error)
 {
     double *feur;
@@ -58,8 +68,9 @@ static void tests(int *error)
         tasks[2], tasks[3], tasks[4], tasks[5]);
     update_load(&load, error);
     printf("load : %lf, %lf, %lf\n", load[0], load[1], load[2]);
-    test_cpu(error);
+    // test_cpu(error);
     test_mem(error);
+    test_user_functions(error);
     pretty_free(2, tasks, load);
 }
 
