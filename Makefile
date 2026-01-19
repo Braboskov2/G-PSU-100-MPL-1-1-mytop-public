@@ -15,8 +15,8 @@ LIB_FLDR	=	./lib/
 
 INCLUDE		=	-I./include/
 
-SRC			=	error_handling.c	\
-				flags_handler.c		\
+SRC			=	error_handling.c					\
+				flags_handler.c						\
 				$(PARSE_FLDR)/params_parser.c		\
 				$(PARSE_FLDR)/file_parser.c			\
 				$(PARSE_FLDR)/proc_parser.c			\
@@ -30,6 +30,9 @@ SRC			=	error_handling.c	\
 				$(PCS_FLDR)/parse_status.c		\
 				$(PCS_FLDR)/process_parser.c	\
 				$(PCS_FLDR)/parse_stats.c		\
+				$(GRAPH_FLDR)/init_elem.c 			\
+				$(GRAPH_FLDR)/ncurses_on_off.c		\
+				$(GRAPH_FLDR)/update_terminal.c		\
 
 MAIN		=	main.c
 

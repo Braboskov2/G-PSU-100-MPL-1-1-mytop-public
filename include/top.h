@@ -68,4 +68,9 @@ void update_stats_info(process_info_t **tasks, char *pid_path, int *error);
 
 process_info_t **init_processes(int *error, int *size);
 void update_processes(process_info_t ***processes, int *error, int *size);
+
+int update_terminal(ncurses_t *ncurses_elem);
+int init_elem(ncurses_t *ncurses_elem);
+void curses_on(void);
+void curses_off(void);
 #endif /* !TOP_H_ */

@@ -4,3 +4,5 @@ vgcore*
 a.out
 collector.a
 *.o
+sos
+graphical/testncurses.c
