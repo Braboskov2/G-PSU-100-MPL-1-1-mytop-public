@@ -49,7 +49,8 @@ typedef struct system_info
     size_t logged_users;
     double *load_average;
     unsigned int *tasks;
-    long long *cpu_usage;
+    long long *cpu_ticks;
+    double *cpu_usage;
     long long *ram_usage;
     long long *swap_usage;
     memory_display_t ram_display;
@@ -85,7 +86,7 @@ typedef struct top
 {
     system_info_t *system;
     process_info_t **process;
-    int process_count;
+    int *process_count;
     int *error;
 } top_t;
 

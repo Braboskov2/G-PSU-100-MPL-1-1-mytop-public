@@ -36,11 +36,11 @@ char *get_file_buffer(int *error, char *path, collector_t **collector)
         return NULL;
     }
     buffer = (char *)safe_alloc(file_size, error, 1);
+    if (error < 0)
+        return NULL;
     if (collector)
         collector_add(collector, buffer);
     buffer[file_size] = '\0';
-    if (error < 0)
-        return NULL;
     if (read(fd, buffer, file_size) < file_size) {
         free(buffer);
         *error = -1;

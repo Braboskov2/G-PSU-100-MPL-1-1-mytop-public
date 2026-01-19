@@ -19,7 +19,7 @@ static void test_user_functions(int *error)
     process_info_t **process = init_processes(error, &size);
 
     for (int i = 0; i < size; i++)
-        if (process[i]) {
+        if (process[i] && *error >= 0) {
             printf("%ld\n", process[i]->pid);
             printf("%u\n", process[i]->owneruid);
             printf("%s\n", process[i]->pname);
@@ -34,11 +34,11 @@ static void test_user_functions(int *error)
 static void test_cpu(int *error)
 {
     double *feur;
-    long long *snap = init_cpu_usage(error);
+    long long *snap = init_cpu_ticks(error);
 
     printf("Total ticks : %lld - Idle ticks : %lld\n", snap[0], snap[4]);
     usleep(200000);
-    feur = update_cpu_usage(&snap, error);
+    feur = update_cpu_ticks(&snap, error);
     printf("Total ticks : %lld - Idle ticks : %lld\n", snap[0], snap[4]);
     printf("Idle usage : %.2lf%% - Current usage : %.2lf%%\n",
         feur[3], 100.0 - feur[3]);

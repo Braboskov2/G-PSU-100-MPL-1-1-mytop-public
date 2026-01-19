@@ -52,15 +52,16 @@ void update_clock(top_time_t *values);
 
 int get_active_users(int *error);
 
-double *update_cpu_usage(long long **snapshot, int *error);
-long long *init_cpu_usage(int *error);
+double *update_cpu_ticks(long long **snapshot, int *error);
+long long *init_cpu_ticks(int *error);
 
 long long *init_mem(int *error);
 void update_mem(long long **mem, int *error);
 void update_swap(long long **swap, int *error);
 
-double *update_system(system_info_t **sys_info, int *error);
+void update_system(system_info_t **sys_info, int *error);
 system_info_t *init_system(int *error);
+void delete_system(system_info_t *sys);
 
 void update_status_info(process_info_t **tasks, char *pid_path, int *error);
 
@@ -68,6 +69,7 @@ void update_stats_info(process_info_t **tasks, char *pid_path, int *error);
 
 process_info_t **init_processes(int *error, int *size);
 void update_processes(process_info_t ***processes, int *error, int *size);
+void delete_processes(process_info_t **process, int *size);
 
 int update_terminal(ncurses_t *ncurses_elem);
 int init_elem(ncurses_t *ncurses_elem);

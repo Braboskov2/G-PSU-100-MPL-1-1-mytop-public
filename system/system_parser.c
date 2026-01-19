@@ -24,7 +24,8 @@ system_info_t *init_system(int *error)
         pretty_free(1, system);
         return NULL;
     }
-    system->cpu_usage = init_cpu_usage(error);
+    system->cpu_ticks = init_cpu_ticks(error);
+    system->cpu_usage = NULL;
     system->current_time = clock;
     system->uptime = uptime;
     system->load_average = init_load(error);
@@ -36,12 +37,12 @@ system_info_t *init_system(int *error)
     return system;
 }
 
-double *update_system(system_info_t **sys_info, int *error)
+void update_system(system_info_t **sys_info, int *error)
 {
-    double *cpu_usage;
+    double *buff = NULL;
 
     if (!sys_info || !error)
-        return NULL;
+        return;
     update_clock(&(*sys_info)->current_time);
     update_uptime(&(*sys_info)->uptime, error);
     update_load(&(*sys_info)->load_average, error);
@@ -49,12 +50,12 @@ double *update_system(system_info_t **sys_info, int *error)
     update_swap(&(*sys_info)->swap_usage, error);
     update_tasks(&(*sys_info)->tasks, error);
     if (*error < 0)
-        return NULL;
-    cpu_usage = update_cpu_usage(&(*sys_info)->cpu_usage, error);
+        return;
+    buff = (*sys_info)->cpu_usage;
+    (*sys_info)->cpu_usage = update_cpu_ticks(&(*sys_info)->cpu_ticks, error);
     (*sys_info)->logged_users = get_active_users(error);
-    if (!cpu_usage || *error < 0)
-        return NULL;
-    return cpu_usage;
+    if (buff)
+        pretty_free(1, buff);
 }
 
 void delete_system(system_info_t *sys)
