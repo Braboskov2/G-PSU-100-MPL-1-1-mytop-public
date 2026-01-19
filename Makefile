@@ -30,7 +30,7 @@ SRC			=	error_handling.c					\
 				$(PCS_FLDR)/parse_status.c		\
 				$(PCS_FLDR)/process_parser.c	\
 				$(PCS_FLDR)/parse_stats.c		\
-				$(GRAPH_FLDR)/init_elem.c 			\
+				$(GRAPH_FLDR)/init_elements.c 			\
 				$(GRAPH_FLDR)/ncurses_on_off.c		\
 				$(GRAPH_FLDR)/update_terminal.c		\
 
@@ -38,7 +38,7 @@ MAIN		=	main.c
 
 LIBA		=	$(LIB_FLDR)collector.a
 
-LIB			=	-lm -lcrypt -lncurses
+LIB			=	-lm -lcrypt -lncursesw
 
 CFLAGS		=	-Wall -g3 $(INCLUDE) -o $(NAME)
 

@@ -9,7 +9,7 @@
     #define TOP_STRUCTS_H_
     #define _XOPEN_SOURCE_EXTENDED
     #include <stdlib.h>
-    #include <ncurses.h>
+    #include <ncursesw/curses.h>
 typedef enum memory_display
 {
     KIB,
