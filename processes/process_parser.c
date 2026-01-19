@@ -102,3 +102,12 @@ void update_processes(process_info_t ***processes, int *error, int *size)
     clear_old_processes(buff, size_buff);
     buff = NULL;
 }
+
+void delete_processes(process_info_t **process, int *size)
+{
+    if (!process || !size || !(*size))
+    for (int i = 0; i < *size; i++)
+        if (process[i])
+            pretty_free(2, process[i]->pname, process[i]);
+    pretty_free(1, process);
+}
