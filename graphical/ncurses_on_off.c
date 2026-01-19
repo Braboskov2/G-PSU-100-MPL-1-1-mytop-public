@@ -5,7 +5,7 @@
 ** ncurses_on_off.c
 */
 #include <locale.h>
-#include <ncursesw/curses.h>
+#include <curses.h>
 
 int curses_on(void)
 {
