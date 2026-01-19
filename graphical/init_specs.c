@@ -5,8 +5,31 @@
 ** init_specs
 */
 #include "top.h"
+#include <unistd.h>
+#include <sys/time.h>
 
-int init_specs(void)
+top_t *init_specs(void)
 {
-    return 0;
+    int size = 0;
+    int error = 0;
+    system_info_t *system = init_system(&error);
+    process_info_t **process = init_processes(&error, &size);
+    top_t *top = malloc(sizeof(top_t));
+
+    if (error || !top) {
+        pretty_free(1, top);
+        return NULL;
+    }
+    usleep(200000);
+    update_processes(&process, &error, &size);
+    update_system(&system, &error);
+    if (error) {
+        pretty_free(1, top);
+        return NULL;
+    }
+    top->process = process;
+    top->system = system;
+    top->error = error;
+    top->process_count = size;
+    return top;
 }

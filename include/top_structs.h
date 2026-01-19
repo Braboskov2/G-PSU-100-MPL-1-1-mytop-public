@@ -85,6 +85,8 @@ typedef struct top
 {
     system_info_t *system;
     process_info_t **process;
+    int process_count;
+    int *error;
 } top_t;
 
 #endif /* !TOP_STRUCTS_H_ */
