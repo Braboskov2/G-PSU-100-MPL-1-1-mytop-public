@@ -48,8 +48,6 @@ int main(int ac, char **av)
     if (ac - 1 != 0)
         if (flags_handler(&flags, &error, ac - 1, &av[1]) && error < 0)
             return log_error("A problem occured while parsing flags\n");
-    printf("Delay: %lf\nUID: %d\nFrames: %ld\n", flags.delay,
-        flags.UID, flags.frames);
     bottom(&error, &flags);
     if (error < 0)
         return 84;
