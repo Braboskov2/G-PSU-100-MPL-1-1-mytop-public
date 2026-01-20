@@ -51,7 +51,7 @@ static void clear_old_processes(process_info_t **processes, int size)
 
 static process_info_t *init_single_process(int *error, char *pid)
 {
-    int local_error = 0;
+    int p_error = 0;
     process_info_t *task = NULL;
 
     if (!error || *error < 0 || !pid || !is_process(pid))
@@ -62,15 +62,13 @@ static process_info_t *init_single_process(int *error, char *pid)
         return NULL;
     }
     task->pid = atol(pid);
-    update_status_info(&task, init_status_buffer(pid, error, NULL), &local_error);
-    if (local_error < 0)
-        return NULL;
+    update_status_info(&task, init_status_buffer(pid, error, NULL), &p_error);
     if (get_process_user(&task, init_user_buffer(pid, error, NULL)) < 0) {
         free(task);
         return NULL;
     }
-    update_stats_info(&task, init_stat_buffer(pid, error, NULL), &local_error);
-    if (local_error < 0)
+    update_stats_info(&task, init_stat_buffer(pid, error, NULL), &p_error);
+    if (p_error < 0)
         return NULL;
     return task;
 }
