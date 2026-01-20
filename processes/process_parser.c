@@ -120,7 +120,7 @@ void delete_processes(process_info_t **process, int *size)
 {
     if (!process || !size || !(*size))
         return;
-    for (int i = 0; i < *size && process[i]; i++)
+    for (int i = 0; i < *size; i++)
         if (process[i])
             pretty_free(2, process[i]->pname, process[i]);
     pretty_free(1, process);
