@@ -41,7 +41,8 @@ static int update_text(ncurses_t *ncurses_elem, top_t *top)
 {
     WINDOW *process = ncurses_elem->process;
 
-    if (print_times_load(ncurses_elem, top) || print_tasks(ncurses_elem, top))
+    if (print_times_load(ncurses_elem, top) || print_tasks(ncurses_elem, top) ||
+        print_cpu_use(ncurses_elem, top) || print_ram(ncurses_elem, top))
         return 1;
     for (int i = 1; i < COLS - 1; i++)
         if (mvwprintw(process, 1, i, "%ls", L"█") < 0)

@@ -31,13 +31,13 @@ top_t *init_specs(int *error)
     }
     return top;
 }
-    // update_processes(&(*top)->process, error, &(*top)->process_count);
-    // if (*error)
-    //     return; 43
 
 void update_specs(top_t **top, int *error)
 {
     update_system(&(*top)->system, error);
+    if (*error)
+        return;
+    update_processes(&(*top)->process, error, &(*top)->process_count);
     if (*error)
         return;
 }

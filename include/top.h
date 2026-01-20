@@ -28,6 +28,9 @@
     #define LOAD1(top) (top->system->load_average[0])
     #define LOAD5(top) (top->system->load_average[1])
     #define LOAD15(top) (top->system->load_average[2])
+    #define ENUMRAM(top) (top->system->ram_display)
+    #define TOUNIT(value, top) (value / pow(1024, ENUMRAM(top)))
+
 
 int log_error(char *message);
 void *safe_alloc(size_t size, int *error, size_t type);
@@ -95,5 +98,7 @@ void curses_off(void);
 
 int print_times_load(ncurses_t *ncurses_elem, top_t *top);
 int print_tasks(ncurses_t *ncurses_elem, top_t *top);
+int print_cpu_use(ncurses_t *ncurses_elem, top_t *top);
+int print_ram(ncurses_t *ncurses_elem, top_t *top);
 
 #endif /* !TOP_H_ */
