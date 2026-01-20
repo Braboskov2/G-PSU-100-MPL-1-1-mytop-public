@@ -87,11 +87,12 @@ static DIR *safe_opendir(struct dirent **dir_files, int *error, char *pathfile)
     return dir;
 }
 
-static void *null_and_return(int *error)
+static void *null_and_return(int *error, DIR *dir)
 {
-    if (!error)
-        return NULL;
-    *error = -1;
+    if (error)
+        *error = -1;
+    if (dir)
+        closedir(dir);
     return NULL;
 }
 
@@ -106,15 +107,15 @@ char **get_current_process(char *pathfile, int *error,
         return NULL;
     value = init_pid_table(pathfile, error, collector, size);
     if (!value)
-        return null_and_return(error);
+        return null_and_return(error, dir);
     for (int i = 0; dir_files && i < *size; i++) {
-        value[i] = (dir_files && is_process(dir_files->d_name)) ?
+        value[i] = (is_process(dir_files->d_name)) ?
             strdup(dir_files->d_name) : NULL;
         collector_add(collector, value[i]);
         dir_files = readdir(dir);
     }
     if (closedir(dir) < 0)
-        return null_and_return(error);
+        return null_and_return(error, NULL);
     return value;
 }
 

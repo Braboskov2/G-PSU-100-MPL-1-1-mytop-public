@@ -15,16 +15,16 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-static void get_process_user(process_info_t **tasks, char *path, int *error)
+static int get_process_user(process_info_t **tasks, char *path)
 {
-    struct stat process = {0};
+    struct stat process;
 
     if (stat(path, &process) < 0) {
-        *error = -1;
-        return;
+        return -1;
     }
     (*tasks)->owneruid = process.st_uid;
     pretty_free(1, path);
+    return 0;
 }
 
 static int is_process(char *file_name)
@@ -51,6 +51,7 @@ static void clear_old_processes(process_info_t **processes, int size)
 
 static process_info_t *init_single_process(int *error, char *pid)
 {
+    int local_error = 0;
     process_info_t *task = NULL;
 
     if (!error || *error < 0 || !pid || !is_process(pid))
@@ -61,9 +62,16 @@ static process_info_t *init_single_process(int *error, char *pid)
         return NULL;
     }
     task->pid = atol(pid);
-    update_status_info(&task, init_status_buffer(pid, error, NULL), error);
-    get_process_user(&task, init_user_buffer(pid, error, NULL), error);
-    update_stats_info(&task, init_stat_buffer(pid, error, NULL), error);
+    update_status_info(&task, init_status_buffer(pid, error, NULL), &local_error);
+    if (local_error < 0)
+        return NULL;
+    if (get_process_user(&task, init_user_buffer(pid, error, NULL)) < 0) {
+        free(task);
+        return NULL;
+    }
+    update_stats_info(&task, init_stat_buffer(pid, error, NULL), &local_error);
+    if (local_error < 0)
+        return NULL;
     return task;
 }
 
@@ -81,7 +89,8 @@ process_info_t **init_processes(int *error, int *size)
         sizeof(process_info_t *));
     if (!proc || !proc_buffer || *error < 0)
         return NULL;
-    proc[(*size)] = NULL;
+    for (int i = 0; i < *size; i++)
+        proc[i] = NULL;
     for (int i = 0; i < *size; i++)
         proc[i] = init_single_process(error, proc_buffer[i]);
     collector_clear(&collector);

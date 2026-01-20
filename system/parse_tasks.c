@@ -70,13 +70,14 @@ static void update_and_clear(unsigned int **tasks, int *error,
 
 static void get_task_type(unsigned int **tasks, char *task_file, int *error)
 {
-    char *file_buff;
-    char *buff_buff;
+    char *file_buff = NULL;
+    char *buff_buff = NULL;
+    int local_error = 0;
 
     if (!error)
         return;
-    file_buff = get_system_file(error, task_file);
-    if (!file_buff || *error < 0)
+    file_buff = get_system_file(&local_error, task_file);
+    if (!file_buff || local_error < 0)
         return;
     buff_buff = strstr(file_buff, "State:");
     while (*buff_buff != '\t' && *buff_buff)
