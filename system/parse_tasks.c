@@ -94,14 +94,14 @@ static void get_task_type(unsigned int **tasks, char *task_file, int *error)
 void update_tasks(unsigned int **tasks, int *error)
 {
     collector_t *collector = init_collector();
-    size_t size = file_count(PROC_FOLDER);
+    int size = file_count(PROC_FOLDER) + 40;
     char **pids;
     char *buffer;
 
     if (!collector || !error || !tasks || !size)
         return;
     clear_tasks(tasks);
-    pids = get_current_process(PROC_FOLDER, error, &collector);
+    pids = get_current_process(PROC_FOLDER, error, &collector, &size);
     if (error < 0 || !pids)
         return;
     for (int i = 0; i < size; i++) {

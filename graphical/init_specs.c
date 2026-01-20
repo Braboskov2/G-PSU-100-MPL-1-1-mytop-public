@@ -24,22 +24,20 @@ top_t *init_specs(int *error)
     if (*error < 0)
         return NULL;
     usleep(200000);
-    update_processes(&top->process, error, &top->process_count);
-    update_system(&top->system, error);
+    update_specs(&top, error);
     if (*error) {
         pretty_free(1, top);
         return NULL;
     }
-
     return top;
 }
 
-void update_specs(top_t *top, int *error)
+void update_specs(top_t **top, int *error)
 {
-    update_system(&top->system, error);
+    update_system(&(*top)->system, error);
     if (*error)
         return;
-    update_processes(&top->process, error, &top->process_count);
+    update_processes(&(*top)->process, error, &(*top)->process_count);
     if (*error)
         return;
 }

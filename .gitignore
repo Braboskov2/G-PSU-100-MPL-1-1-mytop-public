@@ -6,3 +6,4 @@ collector.a
 *.o
 sos
 graphical/testncurses.c
+test.sh

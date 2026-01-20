@@ -75,8 +75,8 @@ process_info_t **init_processes(int *error, int *size)
 
     if (!error || !collector || !size)
         return NULL;
-    *size = file_count(PROC_FOLDER);
-    proc_buffer = get_current_process(PROC_FOLDER, error, &collector);
+    *size = file_count(PROC_FOLDER) + 40;
+    proc_buffer = get_current_process(PROC_FOLDER, error, &collector, size);
     proc = (process_info_t **)safe_alloc(*size, error,
         sizeof(process_info_t *));
     if (!proc || !proc_buffer || *error < 0)
@@ -111,7 +111,7 @@ void delete_processes(process_info_t **process, int *size)
 {
     if (!process || !size || !(*size))
         return;
-    for (int i = 0; i < *size; i++)
+    for (int i = 0; i < *size && process[i]; i++)
         if (process[i])
             pretty_free(2, process[i]->pname, process[i]);
     pretty_free(1, process);

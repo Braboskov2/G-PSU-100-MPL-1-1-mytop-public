@@ -44,7 +44,8 @@ void update_load(double **load, int *error);
 unsigned int *init_tasks(int *error);
 void update_tasks(unsigned int **tasks, int *error);
 
-char **get_current_process(char *pathfile, int *error, collector_t **collector);
+char **get_current_process(char *pathfile, int *error,
+    collector_t **collector, int *size);
 int file_count(char *pathfile);
 
 void update_uptime(top_time_t *values, int *error);
@@ -72,7 +73,7 @@ void update_processes(process_info_t ***processes, int *error, int *size);
 void delete_processes(process_info_t **process, int *size);
 
 top_t *init_specs(int *error);
-void update_specs(top_t *top, int *error);
+void update_specs(top_t **top, int *error);
 void delete_specs(top_t **top);
 
 int update_terminal(ncurses_t *ncurses_elem);

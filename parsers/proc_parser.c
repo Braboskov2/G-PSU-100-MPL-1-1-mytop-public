@@ -18,6 +18,8 @@
 
 static int is_process(char *file_name)
 {
+    if (!file_name)
+        return 0;
     while (*file_name) {
         if (*file_name < '0' || *file_name > '9')
             return 0;
@@ -48,40 +50,71 @@ int file_count(char *pathfile)
     return count;
 }
 
-static char **init_pid_table(char *path, int *error, collector_t **collector)
+static char **init_pid_table(char *path, int *error,
+    collector_t **collector, int *size)
 {
-    int dir_size = file_count(path);
     char **value;
 
-    value = (char **)safe_alloc(dir_size, error, sizeof(char *));
+    if (!size)
+        return NULL;
+    value = (char **)safe_alloc(*size, error, sizeof(char *));
     if (!value || *error < 0)
         return NULL;
     collector_add(collector, value);
-    value[dir_size] = NULL;
+    for (int i = 0; i < *size; i++)
+        value[i] = NULL;
     return value;
 }
 
-char **get_current_process(char *pathfile, int *error, collector_t **collector)
+static DIR *safe_opendir(struct dirent **dir_files, int *error, char *pathfile)
+{
+    DIR *dir = NULL;
+
+    if (!pathfile || !dir_files) {
+        *error = -1;
+        return NULL;
+    }
+    dir = opendir(pathfile);
+    if (!dir) {
+        *error = -1;
+        return NULL;
+    }
+    (*dir_files) = readdir(dir);
+    if (!(*dir_files)) {
+        *error = -1;
+        return NULL;
+    }
+    return dir;
+}
+
+static void *null_and_return(int *error)
+{
+    if (!error)
+        return NULL;
+    *error = -1;
+    return NULL;
+}
+
+char **get_current_process(char *pathfile, int *error,
+    collector_t **collector, int *size)
 {
     struct dirent *dir_files;
-    DIR *dir;
+    DIR *dir = safe_opendir(&dir_files, error, pathfile);
     char **value;
 
-    dir = opendir(pathfile);
-    if (!dir)
+    if (!dir || !dir_files || *error < 0)
         return NULL;
-    dir_files = readdir(dir);
-    value = init_pid_table(pathfile, error, collector);
-    for (int i = 0; dir_files != NULL; i++) {
-        value[i] = (is_process(dir_files->d_name)) ?
+    value = init_pid_table(pathfile, error, collector, size);
+    if (!value)
+        return null_and_return(error);
+    for (int i = 0; dir_files && i < *size; i++) {
+        value[i] = (dir_files && is_process(dir_files->d_name)) ?
             strdup(dir_files->d_name) : NULL;
         collector_add(collector, value[i]);
         dir_files = readdir(dir);
     }
-    if (closedir(dir) < 0) {
-        *error = -1;
-        return NULL;
-    }
+    if (closedir(dir) < 0)
+        return null_and_return(error);
     return value;
 }
 
