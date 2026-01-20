@@ -50,3 +50,8 @@ int init_elem(ncurses_t *ncurses_elem)
     ncurses_elem->my_specials = my_cchars;
     return 0;
 }
+
+void delete_elem(ncurses_t *ncurses_elem)
+{
+    free(ncurses_elem->my_specials);
+}

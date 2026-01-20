@@ -20,20 +20,21 @@ SRC			=	error_handling.c					\
 				$(PARSE_FLDR)/params_parser.c		\
 				$(PARSE_FLDR)/file_parser.c			\
 				$(PARSE_FLDR)/proc_parser.c			\
-				$(SYS_FLDR)/parse_load.c		\
-				$(SYS_FLDR)/parse_tasks.c		\
-				$(SYS_FLDR)/parse_times.c		\
-				$(SYS_FLDR)/parse_users.c		\
-				$(SYS_FLDR)/parse_cpu.c			\
-				$(SYS_FLDR)/parse_mem.c			\
-				$(SYS_FLDR)/system_parser.c		\
-				$(PCS_FLDR)/parse_status.c		\
-				$(PCS_FLDR)/process_parser.c	\
-				$(PCS_FLDR)/parse_stats.c		\
-				$(GRAPH_FLDR)/init_elements.c 			\
+				$(SYS_FLDR)/parse_load.c			\
+				$(SYS_FLDR)/parse_tasks.c			\
+				$(SYS_FLDR)/parse_times.c			\
+				$(SYS_FLDR)/parse_users.c			\
+				$(SYS_FLDR)/parse_cpu.c				\
+				$(SYS_FLDR)/parse_mem.c				\
+				$(SYS_FLDR)/system_parser.c			\
+				$(PCS_FLDR)/parse_status.c			\
+				$(PCS_FLDR)/process_parser.c		\
+				$(PCS_FLDR)/parse_stats.c			\
+				$(GRAPH_FLDR)/init_elements.c 		\
 				$(GRAPH_FLDR)/ncurses_on_off.c		\
 				$(GRAPH_FLDR)/update_terminal.c		\
-				$(GRAPH_FLDR)/init_specs.c
+				$(GRAPH_FLDR)/init_specs.c			\
+				$(GRAPH_FLDR)/print_sysinfo.c
 
 MAIN		=	main.c
 

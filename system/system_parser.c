@@ -37,6 +37,7 @@ system_info_t *init_system(int *error)
     return system;
 }
 
+    // (*sys_info)->logged_users = get_active_users(error); 57
 void update_system(system_info_t **sys_info, int *error)
 {
     double *buff = NULL;
@@ -53,7 +54,6 @@ void update_system(system_info_t **sys_info, int *error)
         return;
     buff = (*sys_info)->cpu_usage;
     (*sys_info)->cpu_usage = update_cpu_ticks(&(*sys_info)->cpu_ticks, error);
-    (*sys_info)->logged_users = get_active_users(error);
     if (buff)
         pretty_free(1, buff);
 }

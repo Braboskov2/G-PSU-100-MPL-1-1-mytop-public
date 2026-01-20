@@ -13,7 +13,7 @@ int curses_on(void)
         return 1;
     if (!initscr())
         return 1;
-    timeout(100);
+    timeout(1);
     if (cbreak() || noecho() || curs_set(0) || keypad(stdscr, TRUE))
         return 1;
     return 0;

@@ -4,7 +4,7 @@
 ** File description:
 ** update_terminal.c
 */
-#include "top_structs.h"
+#include "top.h"
 
 static int update_window_size(ncurses_t *ncurses_elem)
 {
@@ -37,12 +37,11 @@ static int update_windows(ncurses_t *ncurses_elem)
     return 0;
 }
 
-static int update_text(ncurses_t *ncurses_elem)
+static int update_text(ncurses_t *ncurses_elem, top_t *top)
 {
-    WINDOW *sysinfo = ncurses_elem->sysinfo;
     WINDOW *process = ncurses_elem->process;
 
-    if (mvwprintw(sysinfo, 1, 1, "bot <3") < 0)
+    if (print_times_load(ncurses_elem, top) || print_tasks(ncurses_elem, top))
         return 1;
     for (int i = 1; i < COLS - 1; i++)
         if (mvwprintw(process, 1, i, "%ls", L"█") < 0)
@@ -50,11 +49,11 @@ static int update_text(ncurses_t *ncurses_elem)
     return 0;
 }
 
-int update_terminal(ncurses_t *ncurses_elem)
+int update_terminal(ncurses_t *ncurses_elem, top_t *top)
 {
     if (werase(ncurses_elem->sysinfo) || werase(ncurses_elem->process))
         return 1;
-    if (update_text(ncurses_elem))
+    if (update_text(ncurses_elem, top))
         return 1;
     if (update_windows(ncurses_elem))
         return 1;

@@ -13,21 +13,27 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-static void tests(int *error)
+static void bottom(int *error, top_flags_t *flags)
 {
     top_t *top = init_specs(error);
+    ncurses_t ncurses = {0};
 
-    printf("\n%d\n", *error);
-    if (!top)
+    if (!top || *error < 0)
         return;
-    for (int i = 0; i < top->process_count; i++)
-        if (top->process[i])
-            printf("%ld - %s\n", top->process[i]->pid, top->process[i]->pname);
-    update_specs(&top, error);
-    for (int i = 0; i < top->process_count; i++)
-        if (top->process[i])
-            printf("%ld - %s\n", top->process[i]->pid, top->process[i]->pname);
-    delete_specs(&top);
+    curses_on();
+    init_elem(&ncurses);
+    while (true) {
+        if (getch() == 'q' || *error < 0)
+            break;
+        update_specs(&top, error);
+        if (update_terminal(&ncurses, top))
+            break;
+        timeout(flags->delay * 1000);
+    }
+    delete_elem(&ncurses);
+    if (top)
+        delete_specs(&top);
+    curses_off();
 }
 
 int main(int ac, char **av)
@@ -44,7 +50,7 @@ int main(int ac, char **av)
             return log_error("A problem occured while parsing flags\n");
     printf("Delay: %lf\nUID: %d\nFrames: %ld\n", flags.delay,
         flags.UID, flags.frames);
-    tests(&error);
+    bottom(&error, &flags);
     if (error < 0)
         return 84;
     return 0;

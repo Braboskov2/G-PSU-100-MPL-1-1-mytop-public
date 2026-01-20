@@ -18,6 +18,16 @@
     #define MEM_PATH "/proc/meminfo"
     #include "top_structs.h"
     #include "garbage_collector.h"
+    #define UPMIN(top) (top->system->uptime.min)
+    #define UPHOUR(top) (top->system->uptime.hour)
+    #define CURRHOUR(top) (top->system->current_time.hour)
+    #define CURRMIN(top) (top->system->current_time.min)
+    #define CURRSEC(top) (top->system->current_time.sec)
+    #define UPTYPE(top) (top->system->uptime.type)
+    #define CURRUSERS(top) (top->system->logged_users)
+    #define LOAD1(top) (top->system->load_average[0])
+    #define LOAD5(top) (top->system->load_average[1])
+    #define LOAD15(top) (top->system->load_average[2])
 
 int log_error(char *message);
 void *safe_alloc(size_t size, int *error, size_t type);
@@ -76,8 +86,14 @@ top_t *init_specs(int *error);
 void update_specs(top_t **top, int *error);
 void delete_specs(top_t **top);
 
-int update_terminal(ncurses_t *ncurses_elem);
 int init_elem(ncurses_t *ncurses_elem);
+int update_terminal(ncurses_t *ncurses_elem, top_t *top);
+void delete_elem(ncurses_t *ncurses_elem);
+
 void curses_on(void);
 void curses_off(void);
+
+int print_times_load(ncurses_t *ncurses_elem, top_t *top);
+int print_tasks(ncurses_t *ncurses_elem, top_t *top);
+
 #endif /* !TOP_H_ */

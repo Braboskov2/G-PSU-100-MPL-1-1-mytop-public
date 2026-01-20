@@ -4,7 +4,6 @@
 ** File description:
 ** parse_times
 */
-
 #include "top.h"
 #include "garbage_collector.h"
 #include <time.h>
