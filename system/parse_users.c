@@ -19,15 +19,11 @@
 static int get_users_count(char *file_buff, int size)
 {
     int counter = 0;
-    char buffer[384] = {0};
+    char *buffer = NULL;
 
-    for (int j = 0; j < size && *file_buff; j++) {
-        for (int i = 0; i < 384 && *file_buff; i++) {
-            buffer[i] = *file_buff;
-            file_buff++;
-        }
-        counter += (*(int *)file_buff == 7) ? 1 : 0;
-        j += 383;
+    for (int i = 0; i + 384 <= size; i += 384) {
+        buffer = file_buff + i;
+        counter += (*(short *)buffer == 7) ? 1 : 0;
     }
     return counter;
 }
