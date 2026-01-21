@@ -64,7 +64,7 @@ int file_count(char *pathfile);
 void update_uptime(top_time_t *values, int *error);
 void update_clock(top_time_t *values);
 
-int get_active_users(int *error);
+int get_active_users(void);
 
 double *update_cpu_ticks(long long **snapshot, int *error);
 long long *init_cpu_ticks(int *error);
