@@ -6,12 +6,7 @@
 */
 #include "top.h"
 #include <math.h>
-    // KIB,
-    // MIB,
-    // GIB,
-    // TIB,
-    // PIB,
-    // EIB
+
 static int print_unit_ram(memory_display_t *unit, WINDOW *window)
 {
     int err = 0;

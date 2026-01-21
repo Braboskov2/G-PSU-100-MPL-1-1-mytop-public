@@ -13,6 +13,26 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+static int main_loop(top_flags_t *flags, top_t *top, ncurses_t
+    *ncurses)
+{
+    int error = 0;
+    int temp = 0;
+
+    while (true) {
+        if (flags->frames > 0)
+            temp++;
+        if (getch() == 'q' || error < 0 ||
+            (temp >= flags->frames && flags->frames > 0))
+            break;
+        update_specs(&top, &error);
+        if (error || update_terminal(ncurses, top))
+            break;
+        timeout(flags->delay * 1000);
+    }
+    return error;
+}
+
 static void bottom(int *error, top_flags_t *flags)
 {
     top_t *top = init_specs(error);
@@ -22,14 +42,7 @@ static void bottom(int *error, top_flags_t *flags)
         return;
     curses_on();
     init_elem(&ncurses);
-    while (true) {
-        if (getch() == 'q' || *error < 0)
-            break;
-        update_specs(&top, error);
-        if (update_terminal(&ncurses, top))
-            break;
-        timeout(flags->delay * 1000);
-    }
+    *error = main_loop(flags, top, &ncurses);
     delete_elem(&ncurses);
     if (top)
         delete_specs(&top);
