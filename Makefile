@@ -40,7 +40,7 @@ MAIN		=	main.c
 
 LIBA		=	$(LIB_FLDR)collector.a
 
-LIB			=	-lm -lcrypt -lncursesw
+LIB			=	-lm -lncursesw
 
 CFLAGS		=	-Wall -g3 $(INCLUDE) -o $(NAME)
 
