@@ -27,7 +27,7 @@ static void print_lines_proc(WINDOW *win, top_t *top, int x, int y)
 
     wmove(win, y + line, x);
     for (size_t curr = 0; curr < top->process_count; curr++) {
-        if (line > LINES - y)
+        if (line >= LINES - y)
             break;
         if (!PROCS(top)[curr])
             continue;
