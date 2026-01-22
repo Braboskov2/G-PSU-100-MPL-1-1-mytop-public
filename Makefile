@@ -58,7 +58,7 @@ endif
 
 LIBA		=	$(LIB_FLDR)collector.a
 
-LIB			=	-lm -lcrypt -lncursesw
+LIB			=	-lm -lncursesw
 
 OBJ			=	$(SRC:.c=.o)
 

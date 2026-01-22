@@ -52,8 +52,8 @@ void update_system(system_info_t **sys_info, int *error)
     if (*error < 0)
         return;
     buff = (*sys_info)->cpu_usage;
+    (*sys_info)->logged_users = get_active_users();
     (*sys_info)->cpu_usage = update_cpu_ticks(&(*sys_info)->cpu_ticks, error);
-    (*sys_info)->logged_users = get_active_users(error);
     if (buff)
         pretty_free(1, buff);
 }

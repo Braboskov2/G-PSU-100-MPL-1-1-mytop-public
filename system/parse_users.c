@@ -28,14 +28,15 @@ static int get_users_count(char *file_buff, int size)
     return counter;
 }
 
-int get_active_users(int *error)
+int get_active_users(void)
 {
-    char *file_buffer = get_file_buffer(error, "/var/run/utmp", NULL);
-    int size = get_file_size(error, "/var/run/utmp");
+    int local_error = 0;
+    char *file_buffer = get_file_buffer(&local_error, "/var/run/utmp", NULL);
+    int size = get_file_size(&local_error, "/var/run/utmp");
     int counter = 0;
 
-    if (!file_buffer || size <= 0 || *error < 0)
-        return -1;
+    if (!file_buffer || size <= 0 || local_error < 0)
+        return 0;
     counter = get_users_count(file_buffer, size);
     pretty_free(1, file_buffer);
     return counter;
