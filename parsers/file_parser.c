@@ -14,6 +14,13 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+static void *free_and_null(int *error, void *value)
+{
+    *error = -1;
+    pretty_free(1, value);
+    return NULL;
+}
+
 size_t get_file_size(int *error, char *path)
 {
     struct stat fs;
@@ -41,11 +48,9 @@ char *get_file_buffer(int *error, char *path, collector_t **collector)
     if (collector)
         collector_add(collector, buffer);
     buffer[file_size] = '\0';
-    if (read(fd, buffer, file_size) < file_size) {
-        free(buffer);
-        *error = -1;
-        return NULL;
-    }
+    if (read(fd, buffer, file_size) < file_size)
+        return free_and_null(error, buffer);
+    close(fd);
     return buffer;
 }
 
