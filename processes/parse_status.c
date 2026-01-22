@@ -72,6 +72,9 @@ void update_status_info(process_info_t **tasks, char *pid_path, int *error)
         (*tasks)->pname = strndup(buff, get_name_size(buff));
     buff = strstr(status_buffer, "State") + 7;
     (*tasks)->process_status = *buff;
+    (*tasks)->ram_display = KIB;
     update_process_memory(tasks, status_buffer, error);
+    update_process_mem(tasks);
+    (*tasks)->cpu_usage = 0.0;
     pretty_free(2, status_buffer, pid_path);
 }

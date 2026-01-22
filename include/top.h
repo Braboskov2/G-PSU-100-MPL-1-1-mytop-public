@@ -81,6 +81,8 @@ void update_status_info(process_info_t **tasks, char *pid_path, int *error);
 
 void update_stats_info(process_info_t **tasks, char *pid_path, int *error);
 
+void update_process_mem(process_info_t **task);
+
 process_info_t **init_processes(int *error, int *size);
 void update_processes(process_info_t ***processes, int *error, int *size);
 void delete_processes(process_info_t **process, int *size);

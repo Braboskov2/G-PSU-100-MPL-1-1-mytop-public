@@ -37,10 +37,10 @@ SRC			+=	error_handling.c					\
 				$(SYS_FLDR)/parse_load.c			\
 				$(SYS_FLDR)/parse_tasks.c			\
 				$(SYS_FLDR)/parse_times.c			\
-				$(SYS_FLDR)/parse_users.c			\
 				$(SYS_FLDR)/parse_cpu.c				\
 				$(SYS_FLDR)/parse_mem.c				\
 				$(SYS_FLDR)/system_parser.c			\
+				$(PCS_FLDR)/parse_usages.c			\
 				$(PCS_FLDR)/parse_status.c			\
 				$(PCS_FLDR)/process_parser.c		\
 				$(PCS_FLDR)/parse_stats.c			\
