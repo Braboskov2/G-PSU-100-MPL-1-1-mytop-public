@@ -13,8 +13,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-static int main_loop(top_flags_t *flags, top_t *top, ncurses_t
-    *ncurses)
+static int main_loop(top_flags_t *flags, top_t *top)
 {
     int error = 0;
     int temp = 0;
@@ -26,7 +25,7 @@ static int main_loop(top_flags_t *flags, top_t *top, ncurses_t
             (temp >= flags->frames && flags->frames > 0))
             break;
         update_specs(&top, &error);
-        if (error || update_terminal(ncurses, top))
+        if (error || update_terminal(top))
             break;
         timeout(flags->delay * 1000);
     }
@@ -36,17 +35,19 @@ static int main_loop(top_flags_t *flags, top_t *top, ncurses_t
 static void bottom(int *error, top_flags_t *flags)
 {
     top_t *top = init_specs(error);
-    ncurses_t ncurses = {0};
 
     if (!top || *error < 0)
         return;
-    curses_on();
-    init_elem(&ncurses);
-    *error = main_loop(flags, top, &ncurses);
-    delete_elem(&ncurses);
+    if (curses_on()) {
+        curses_off();
+        *error = 1;
+        return;
+    }
+    *error = main_loop(flags, top);
     if (top)
         delete_specs(&top);
-    curses_off();
+    if (curses_off())
+        *error = 1;
 }
 
 int main(int ac, char **av)

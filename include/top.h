@@ -89,16 +89,22 @@ top_t *init_specs(int *error);
 void update_specs(top_t **top, int *error);
 void delete_specs(top_t **top);
 
+int curses_on(void);
+int curses_off(void);
+
+void print_times_load(WINDOW *win, top_t *top, int x, int y);
+void print_tasks(WINDOW *win, top_t *top, int x, int y);
+void print_cpu_use(WINDOW *win, top_t *top, int x, int y);
+void print_ram(WINDOW *win, top_t *top, int x, int y);
+void print_processes(WINDOW *win, top_t *top, int x, int y);
+
+    #ifdef BONUS
+
 int init_elem(ncurses_t *ncurses_elem);
 int update_terminal(ncurses_t *ncurses_elem, top_t *top);
 void delete_elem(ncurses_t *ncurses_elem);
 
-void curses_on(void);
-void curses_off(void);
-
-int print_times_load(ncurses_t *ncurses_elem, top_t *top);
-int print_tasks(ncurses_t *ncurses_elem, top_t *top);
-int print_cpu_use(ncurses_t *ncurses_elem, top_t *top);
-int print_ram(ncurses_t *ncurses_elem, top_t *top);
-
+    #else
+int update_terminal(top_t *top);
+    #endif /* BONUS */
 #endif /* !TOP_H_ */

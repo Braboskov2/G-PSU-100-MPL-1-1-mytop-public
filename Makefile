@@ -7,15 +7,29 @@
 
 CC			=	epiclang
 
+CFLAGS		=	-Wall -g3 $(INCLUDE) -o $(NAME)
+
 PARSE_FLDR	=	./parsers
 SYS_FLDR	=	./system
 PCS_FLDR	=	./processes
-GRAPH_FLDR	=	./graphical
 LIB_FLDR	=	./lib/
+
+ifdef BONUS
+
+MAIN		=	./Bonus/main.c
+GRAPH_FLDR	=	./Bonus/graphical
+CFLAGS		+=	-DBONUS
+
+else
+
+MAIN		=	./main.c
+GRAPH_FLDR	=	./graphical
+
+endif
 
 INCLUDE		=	-I./include/
 
-SRC			=	error_handling.c					\
+SRC			+=	error_handling.c					\
 				flags_handler.c						\
 				$(PARSE_FLDR)/params_parser.c		\
 				$(PARSE_FLDR)/file_parser.c			\
@@ -30,19 +44,21 @@ SRC			=	error_handling.c					\
 				$(PCS_FLDR)/parse_status.c			\
 				$(PCS_FLDR)/process_parser.c		\
 				$(PCS_FLDR)/parse_stats.c			\
-				$(GRAPH_FLDR)/init_elements.c 		\
 				$(GRAPH_FLDR)/ncurses_on_off.c		\
 				$(GRAPH_FLDR)/update_terminal.c		\
 				$(GRAPH_FLDR)/init_specs.c			\
-				$(GRAPH_FLDR)/print_sysinfo.c
+				$(GRAPH_FLDR)/print_sysinfo.c		\
+				$(GRAPH_FLDR)/print_processes.c
 
-MAIN		=	main.c
+ifdef BONUS
+
+SRC			+=	$(GRAPH_FLDR)/init_elements.c
+
+endif
 
 LIBA		=	$(LIB_FLDR)collector.a
 
 LIB			=	-lm -lcrypt -lncursesw
-
-CFLAGS		=	-Wall -g3 $(INCLUDE) -o $(NAME)
 
 OBJ			=	$(SRC:.c=.o)
 
@@ -70,5 +86,17 @@ clean:
 fclean:		clean
 	$(MAKEFC) $(LIB_FLDR)garbage_collection/ fclean
 	$(RMF) $(NAME)
+
+bonus:
+	make BONUS=1
+
+re_bonus:
+	make re BONUS=1
+
+clean_bonus:
+	make clean BONUS=1
+
+fclean_bonus:
+	make fclean BONUS=1
 
 re:			fclean all
