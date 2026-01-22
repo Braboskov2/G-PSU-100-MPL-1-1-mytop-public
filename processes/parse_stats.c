@@ -49,10 +49,10 @@ void update_stats_info(process_info_t **tasks, char *pid_path, int *error)
     if (!status_buffer)
         return;
     buff = status_buffer;
-    move_buffer(&buff, 18);
+    move_buffer(&buff, 17);
     (*tasks)->priority = atol(buff);
     buff = status_buffer;
-    move_buffer(&buff, 19);
+    move_buffer(&buff, 18);
     (*tasks)->nice_value = atol(buff);
     pretty_free(2, status_buffer, pid_path);
 }
