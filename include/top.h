@@ -30,7 +30,9 @@
     #define LOAD15(top) (top->system->load_average[2])
     #define ENUMRAM(top) (top->system->ram_display)
     #define TOUNIT(value, top) (value / pow(1024, ENUMRAM(top)))
-
+    #define RAMUSE(top) (top->system->ram_usage)
+    #define SWAPUSE(top) (top->system->swap_usage)
+    #define RAMUNI(top) (top->system->ram_display)
 
 int log_error(char *message);
 void *safe_alloc(size_t size, int *error, size_t type);
@@ -103,10 +105,12 @@ void print_processes(WINDOW *win, top_t *top, int x, int y);
     #ifdef BONUS
 
 int init_elem(ncurses_t *ncurses_elem);
-int update_terminal(ncurses_t *ncurses_elem, top_t *top);
+void update_terminal(ncurses_t *ncurses_elem, top_t *top);
 void delete_elem(ncurses_t *ncurses_elem);
 
     #else
-int update_terminal(top_t *top);
+
+void update_terminal(top_t *top);
+
     #endif /* BONUS */
 #endif /* !TOP_H_ */

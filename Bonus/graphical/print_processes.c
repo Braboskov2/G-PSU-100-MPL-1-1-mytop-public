@@ -6,13 +6,15 @@
 */
 #include "top.h"
 
-int print_processes(WINDOW *win, top_t *top, int x, int y)
+void print_processes(WINDOW *win, top_t *top, int x, int y)
 {
+    int n = 0;
+
     wattron(win, COLOR_PAIR(2));
     wmove(win, y, x);
-    wprintw(win, "%7s %-8s %3s %3s %7s %6s %6s %c %5s %5s %9s %s",
+    wprintw(win, "%7s %-8s %3s %3s %7s %6s %6s %c %5s %5s %9s %n",
         "PID", "USER", "PR", "NI", "VIRT", "RES", "SHR", 'S', "%CPU",
-        "%MEM", "TIME+", "COMMAND");
+        "%MEM", "TIME+", &n);
+    wprintw(win, "%-*s", COLS - n, "COMMAND");
     wattroff(win, COLOR_PAIR(2));
-    return 0;
 }

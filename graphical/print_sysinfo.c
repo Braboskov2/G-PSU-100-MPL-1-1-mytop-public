@@ -25,19 +25,24 @@ static void print_unit_ram(memory_display_t *unit, WINDOW *window)
 
 void print_ram(WINDOW *win, top_t *top, int x, int y)
 {
-    long long *ram = top->system->ram_usage;
-    long long *swap = top->system->swap_usage;
+    int prec = 0;
 
+    if (RAMUNI(top) != KIB)
+        prec = 1;
     wmove(win, y, x);
     print_unit_ram(&top->system->ram_display, win);
-    wprintw(win, " Mem :  %7.1f total,  %7.1f free,  %7.1f used,  %7.1f "
-        "buff/cache", TOUNIT(ram[0], top), TOUNIT(ram[1], top),
-        TOUNIT(ram[2], top), TOUNIT(ram[3], top));
+    wprintw(win, " Mem : %*.*f total, %*.*f free, %*.*f used, %*.*f buff/cache",
+        8, prec, TOUNIT(RAMUSE(top)[0], top), 8, prec,
+        TOUNIT(RAMUSE(top)[1], top), 8, prec,
+        TOUNIT(RAMUSE(top)[2], top), 8, prec,
+        TOUNIT(RAMUSE(top)[3], top));
     wmove(win, y + 1, x);
     print_unit_ram(&top->system->ram_display, win);
-    wprintw(win, " Swap:  %7.1f total,  %7.1f free,  %7.1f used,  %7.1f avail "
-        "Mem", TOUNIT(swap[0], top), TOUNIT(swap[1], top), TOUNIT(swap[2], top),
-        TOUNIT(swap[3], top));
+    wprintw(win, " Swap: %*.*f total, %*.*f free, %*.*f used. %*.*f avail Mem",
+        8, prec, TOUNIT(SWAPUSE(top)[0], top), 8, prec,
+        TOUNIT(SWAPUSE(top)[1], top), 8, prec,
+        TOUNIT(SWAPUSE(top)[2], top), 8, prec,
+        TOUNIT(SWAPUSE(top)[3], top));
 }
 
 void print_cpu_use(WINDOW *win, top_t *top, int x, int y)
@@ -45,8 +50,8 @@ void print_cpu_use(WINDOW *win, top_t *top, int x, int y)
     double *cpu_usage = top->system->cpu_usage;
 
     wmove(win, y, x);
-    wprintw(win, "%%Cpu(s):%4.1f us,%4.1f sy,%4.1f ni,%4.1f "
-        "id,%4.1f wa,%4.1f hi,%4.1f si,%4.1f st", cpu_usage[0],
+    wprintw(win, "%%Cpu(s):%5.1f us,%5.1f sy,%5.1f ni,%5.1f "
+        "id,%5.1f wa,%5.1f hi,%5.1f si,%5.1f st", cpu_usage[0],
         cpu_usage[2], cpu_usage[1], cpu_usage[3], cpu_usage[4],
         cpu_usage[5], cpu_usage[6], cpu_usage[7]);
 }

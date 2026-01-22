@@ -13,20 +13,33 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+static void shift_unit(top_t *top)
+{
+    if (RAMUNI(top) == PIB)
+        RAMUNI(top) = KIB;
+    else
+        RAMUNI(top)++;
+}
+
 static int main_loop(top_flags_t *flags, top_t *top)
 {
     int error = 0;
     int temp = 0;
+    int ch = 0;
 
     while (true) {
+        ch = getch();
         if (flags->frames > 0)
             temp++;
-        if (getch() == 'q' || error < 0 ||
+        if (ch == 'q' || error < 0 ||
             (temp >= flags->frames && flags->frames > 0))
             break;
+        if (ch == 'E')
+            shift_unit(top);
         update_specs(&top, &error);
-        if (error || update_terminal(top))
+        if (error)
             break;
+        update_terminal(top);
         timeout(flags->delay * 1000);
     }
     return error;
