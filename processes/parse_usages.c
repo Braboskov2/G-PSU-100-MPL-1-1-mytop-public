@@ -27,7 +27,7 @@ void update_process_mem(process_info_t **task)
         return;
     }
     buff = strstr(mem_buffer, "MemTotal") + 10;
-    (*task)->ram_usage = ((*task)->resident_memory / atoll(buff)) * 100;
+    (*task)->ram_usage = ((double)(*task)->resident_memory / atoll(buff)) * 100;
     pretty_free(1, mem_buffer);
     return;
 }
