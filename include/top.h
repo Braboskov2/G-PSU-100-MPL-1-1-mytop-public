@@ -33,6 +33,7 @@
     #define RAMUSE(top) (top->system->ram_usage)
     #define SWAPUSE(top) (top->system->swap_usage)
     #define RAMUNI(top) (top->system->ram_display)
+    #define PROCS(top) (top->process)
 
 int log_error(char *message);
 void *safe_alloc(size_t size, int *error, size_t type);
