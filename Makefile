@@ -44,6 +44,7 @@ SRC			+=	error_handling.c					\
 				$(PCS_FLDR)/parse_status.c			\
 				$(PCS_FLDR)/process_parser.c		\
 				$(PCS_FLDR)/parse_stats.c			\
+				$(PCS_FLDR)/parse_username.c		\
 				$(GRAPH_FLDR)/ncurses_on_off.c		\
 				$(GRAPH_FLDR)/update_terminal.c		\
 				$(GRAPH_FLDR)/init_specs.c			\

@@ -67,6 +67,7 @@ void update_uptime(top_time_t *values, int *error);
 void update_clock(top_time_t *values);
 
 int get_active_users(void);
+char *get_username(unsigned int uid);
 
 double *update_cpu_ticks(long long **snapshot, int *error);
 long long *init_cpu_ticks(int *error);
