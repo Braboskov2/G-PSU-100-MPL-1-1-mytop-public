@@ -60,7 +60,7 @@ void update_mem(long long **mem, int *error)
     (*mem)[3] = get_entry("Buffers", mem_buff) +
         get_entry("Cached", mem_buff) +
         get_entry("SReclaimable", mem_buff);
-    (*mem)[2] = (*mem)[0] - ((*mem)[3]);
+    (*mem)[2] = (*mem)[0] - ((*mem)[1] + (*mem)[3]);
     pretty_free(1, mem_buff);
 }
 
