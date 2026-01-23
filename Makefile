@@ -50,7 +50,8 @@ SRC			+=	error_handling.c					\
 				$(GRAPH_FLDR)/update_terminal.c		\
 				$(GRAPH_FLDR)/init_specs.c			\
 				$(GRAPH_FLDR)/print_sysinfo.c		\
-				$(GRAPH_FLDR)/print_processes.c
+				$(GRAPH_FLDR)/print_processes.c		\
+				$(GRAPH_FLDR)/print_cmd_line.c		\
 
 ifdef BONUS
 

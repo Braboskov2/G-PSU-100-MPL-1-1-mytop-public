@@ -12,6 +12,7 @@ static void update_text(top_t *top)
     print_tasks(stdscr, top, 0, 1);
     print_cpu_use(stdscr, top, 0, 2);
     print_ram(stdscr, top, 0, 3);
+    print_cmd_line(stdscr, top, 0, 5);
     print_processes(stdscr, top, 0, 6);
 }
 

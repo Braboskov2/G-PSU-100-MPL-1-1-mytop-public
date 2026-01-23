@@ -48,8 +48,9 @@ void print_processes(WINDOW *win, top_t *top, int x, int y)
 {
     int n = 0;
 
+    if (wmove(win, y, x))
+        return;
     wattron(win, COLOR_PAIR(2));
-    wmove(win, y, x);
     wprintw(win, "%7s %-8s %3s %3s %7s %6s %6s %c %5s %5s %9s %n",
         "PID", "USER", "PR", "NI", "VIRT", "RES", "SHR", 'S', "%CPU",
         "%MEM", "TIME+", &n);

@@ -27,6 +27,13 @@ typedef enum time_display
     MINUTES
 } time_display_t;
 
+typedef enum command
+{
+    NONE,
+    DELAY,
+    KILL
+} command_t;
+
 typedef struct top_time
 {
     int hour;
@@ -84,6 +91,7 @@ typedef struct ncurses
 
 typedef struct top
 {
+    command_t command;
     system_info_t *system;
     process_info_t **process;
     int process_count;

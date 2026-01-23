@@ -104,6 +104,7 @@ void print_times_load(WINDOW *win, top_t *top, int x, int y);
 void print_tasks(WINDOW *win, top_t *top, int x, int y);
 void print_cpu_use(WINDOW *win, top_t *top, int x, int y);
 void print_ram(WINDOW *win, top_t *top, int x, int y);
+void print_cmd_line(WINDOW *win, top_t *top, int x, int y);
 void print_processes(WINDOW *win, top_t *top, int x, int y);
 
     #ifdef BONUS

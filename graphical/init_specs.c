@@ -17,9 +17,8 @@ top_t *init_specs(int *error)
         return NULL;
     }
     top->process_count = 0;
+    top->command = NONE;
     top->process = init_processes(error, &top->process_count);
-    if (*error < 0)
-        return NULL;
     top->system = init_system(error);
     if (*error < 0)
         return NULL;

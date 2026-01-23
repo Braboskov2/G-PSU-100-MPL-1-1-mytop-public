@@ -46,6 +46,7 @@ static void update_text(ncurses_t *ncurses_elem, top_t *top)
     print_tasks(sys, top, 1, 2);
     print_cpu_use(sys, top, 1, 2);
     print_ram(sys, top, 1, 3);
+    print_cmd_line(sys, top, 1, 5);
     print_processes(prc, top, 1, 1);
 }
 

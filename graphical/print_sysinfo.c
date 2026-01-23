@@ -29,14 +29,16 @@ void print_ram(WINDOW *win, top_t *top, int x, int y)
 
     if (RAMUNI(top) != KIB)
         prec = 1;
-    wmove(win, y, x);
+    if (wmove(win, y, x))
+        return;
     print_unit_ram(&top->system->ram_display, win);
     wprintw(win, " Mem : %*.*f total, %*.*f free, %*.*f used, %*.*f buff/cache",
         8, prec, TOUNIT(RAMUSE(top)[0], top), 8, prec,
         TOUNIT(RAMUSE(top)[1], top), 8, prec,
         TOUNIT(RAMUSE(top)[2], top), 8, prec,
         TOUNIT(RAMUSE(top)[3], top));
-    wmove(win, y + 1, x);
+    if (wmove(win, y + 1, x))
+        return;
     print_unit_ram(&top->system->ram_display, win);
     wprintw(win, " Swap: %*.*f total, %*.*f free, %*.*f used. %*.*f avail Mem",
         8, prec, TOUNIT(SWAPUSE(top)[0], top), 8, prec,
@@ -49,7 +51,8 @@ void print_cpu_use(WINDOW *win, top_t *top, int x, int y)
 {
     double *cpu_usage = top->system->cpu_usage;
 
-    wmove(win, y, x);
+    if (wmove(win, y, x))
+        return;
     wprintw(win, "%%Cpu(s):%5.1f us,%5.1f sy,%5.1f ni,%5.1f "
         "id,%5.1f wa,%5.1f hi,%5.1f si,%5.1f st", cpu_usage[0],
         cpu_usage[2], cpu_usage[1], cpu_usage[3], cpu_usage[4],
@@ -60,14 +63,16 @@ void print_tasks(WINDOW *win, top_t *top, int x, int y)
 {
     unsigned int *tasks = top->system->tasks;
 
-    wmove(win, y, x);
+    if (wmove(win, y, x))
+        return;
     wprintw(win, "Tasks:%4i total,%4i running,%4i sleeping,%4i stopped,%4i "
         "zombie", tasks[0], tasks[1], tasks[2], tasks[4], tasks[5]);
 }
 
 void print_times_load(WINDOW *win, top_t *top, int x, int y)
 {
-    wmove(win, y, x);
+    if (wmove(win, y, x))
+        return;
     wprintw(win, "top - %02i:%02i:%02i up ", CURRHOUR(top), CURRMIN(top),
         CURRSEC(top));
     if (UPTYPE(top) == BASIC)
