@@ -73,6 +73,8 @@ char *get_username(unsigned int uid);
 double *update_cpu_ticks(long long **snapshot, int *error);
 long long *init_cpu_ticks(int *error);
 
+int send_signal(long pid, int code);
+
 long long *init_mem(int *error);
 void update_mem(long long **mem, int *error);
 void update_swap(long long **swap, int *error);
